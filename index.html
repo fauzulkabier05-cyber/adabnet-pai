@@ -3,596 +3,381 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AdabNet — UIN Sultan Maulana Hasanuddin Banten</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>AdabNet — Media Pembelajaran Interaktif PAI Kelas XI</title>
   <link rel="stylesheet" href="style.css" />
-  <style>
-    .dot-grid-light {
-      background-color: #f3f5f4;
-      background-image: radial-gradient(#cbd5d1 1.15px, transparent 1.15px);
-      background-size: 18px 18px;
-    }
-  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-emerald-500 selection:text-white">
+<body class="adabnet-app">
 
-  <!-- =========================================================
-       1. HALAMAN AWAL (SPLASH SCREEN INSTITUSIONAL UIN SMH BANTEN)
-       ========================================================= -->
-  <section id="screen-intro" class="screen-view dot-grid-light min-h-screen w-full flex flex-col justify-between p-6 sm:p-10 text-slate-900 relative">
-    <!-- Ruang atas penyeimbang -->
-    <div class="h-4"></div>
-
-    <!-- Konten Tengah: Logo UIN + Logo AdabNet + Identitas Kampus & Fakultas -->
-    <div class="max-w-3xl mx-auto flex flex-col items-center text-center space-y-5 my-auto">
-      <div class="flex flex-wrap items-center justify-center gap-5 sm:gap-7">
-        <!-- Kotak Kiri: Logo UIN -->
-        <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-3xl bg-white shadow-sm border border-slate-200/80 flex flex-col items-center justify-center p-4">
-          <img
-            src="logo-uin.jpg"
-            alt="Logo UIN Sultan Maulana Hasanuddin Banten"
-            class="max-h-28 sm:max-h-32 w-auto object-contain"
-            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-          />
-          <div class="hidden flex-col items-center justify-center select-none">
-            <span class="text-4xl sm:text-5xl font-black tracking-tight bg-gradient-to-tr from-amber-500 via-orange-500 to-rose-700 bg-clip-text text-transparent">
-              UIN
-            </span>
-            <span class="text-[11px] font-bold text-slate-500 mt-1">SMH Banten</span>
-          </div>
-        </div>
-
-        <!-- Kotak Kanan: Logo AdabNet -->
-        <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-3xl bg-slate-950 shadow-md border border-slate-300 flex items-center justify-center p-3 overflow-hidden">
-          <img
-            src="logo-adabnet.jpg"
-            alt="Logo AdabNet Etika Digital Islami"
-            class="w-full h-full object-contain rounded-2xl"
-            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-          />
-          <div class="hidden flex-col items-center justify-center text-white select-none">
-            <span class="text-2xl font-extrabold text-emerald-400">AdabNet</span>
-            <span class="text-[11px] text-slate-300 mt-1">Etika Digital Islami</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Teks Identitas Institusional -->
-      <div class="space-y-1 pt-1">
-        <h1 class="text-lg sm:text-2xl font-extrabold text-slate-900 tracking-tight">
-          Universitas Islam Negeri Sultan Maulana Hasanuddin Banten
-        </h1>
-        <p class="text-sm sm:text-base font-medium text-slate-600">
-          Fakultas Tarbiyah dan Ilmu Keguruan
-        </p>
-        <p class="text-xs font-semibold text-teal-800 pt-1">
-          AdabNet — Etika Digital Islami • Media Pembelajaran PAI Kelas XI
-        </p>
+  <!-- TOP NAVIGATION BAR -->
+  <header class="topbar">
+    <div class="topbar-brand" onclick="navigateTo('home')" title="Kembali ke Menu Utama">
+      <img src="logo-adabnet.jpg" alt="Logo AdabNet" class="brand-logo" onerror="this.style.display='none'" />
+      <div class="brand-text">
+        <span class="brand-name">Adab<span class="brand-accent">Net</span></span>
+        <span class="brand-sub">PAI Kelas XI • Elemen Akhlak</span>
       </div>
     </div>
 
-    <!-- Tombol Lanjut di Pojok Kanan Bawah -->
-    <div class="w-full max-w-6xl mx-auto flex justify-end pt-4">
-      <button
-        onclick="goToScreen('screen-welcome')"
-        class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-teal-800 hover:bg-teal-900 text-white font-bold text-sm sm:text-base shadow-md transition transform hover:scale-[1.02] cursor-pointer"
-      >
-        <span>Lanjut</span>
-        <span class="text-xs">▶</span>
-      </button>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       2. HALAMAN PEMBUKA (WELCOME & APERSEPSI)
-       ========================================================= -->
-  <section id="screen-welcome" class="screen-view hidden min-h-screen flex flex-col items-center justify-center p-6 relative">
-    <div class="max-w-3xl w-full bg-slate-900/90 border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-6 animate-fadeIn">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Halaman Pembuka • Apersepsi</span>
-        <span class="text-xs text-slate-400">Elemen: Akhlak</span>
+    <div class="topbar-status">
+      <div class="status-pill">
+        <span>Materi:</span>
+        <strong id="headerMateriProgress">0/6 Bab</strong>
       </div>
+      <div class="status-pill">
+        <span>Skor Kuis:</span>
+        <strong id="headerSkorKuis">Belum</strong>
+      </div>
+      <button type="button" class="btn-top btn-home" onclick="navigateTo('home')">🏠 Menu Utama</button>
+      <button type="button" class="btn-top btn-exit" onclick="handleExitApp()">✕ Keluar</button>
+    </div>
+  </header>
 
-      <div class="space-y-4">
-        <h2 class="text-2xl sm:text-3xl font-bold text-white leading-snug">
-          Assalamu'alaikum Warahmatullahi Wabarakatuh! 👋
-        </h2>
-        <p class="text-slate-300 leading-relaxed text-sm sm:text-base">
-          Selamat datang di aplikasi pembelajaran interaktif <strong class="text-emerald-400">AdabNet</strong>. Di era digital saat ini, setiap unggahan, komentar, dan pesan yang kita bagikan di media sosial memiliki dampak nyata bagi diri sendiri maupun orang lain—serta dicatat sebagai amal perbuatan di sisi Allah Swt.
+  <!-- MAIN APPLICATION CONTAINER -->
+  <main class="main-container">
+
+    <!-- VIEW 1: MENU UTAMA / BERANDA -->
+    <section id="view-home" class="view-section is-active">
+      <div class="hero-card">
+        <div class="hero-badge">FASE F • KELAS XI • AKHLAK BERMEDIA SOSIAL</div>
+        <h1 class="hero-title">AdabNet: Saring Sebelum Sharing &amp; Tabayun di Era Digital</h1>
+        <p class="hero-desc">
+          Media pembelajaran interaktif Pendidikan Agama Islam &amp; Budi Pekerti untuk membiasakan sikap
+          <strong>tabayun</strong> (QS. Al-Hujurat: 6), bertutur kata santun (<em>qaulan layyinan</em>), menjaga
+          ukhuwah islamiyah dan insaniyah, menutup aib sesama, serta menebarkan maslahat dalam bermedia sosial.
         </p>
 
-        <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-1.5">
-          <div class="text-xs font-bold text-amber-300 uppercase">💡 Pertanyaan Pemantik:</div>
-          <p class="text-sm text-amber-100 italic">
-            “Pernahkah kamu menerima pesan mengejutkan di grup WhatsApp lalu langsung ingin membagikannya? Bagaimana cara Islam mengajarkan kita bersikap bijak sebelum menekan tombol ‘Bagikan’?”
+        <div class="hero-stats-strip">
+          <div class="mini-stat-box">
+            <span class="mini-stat-num">6 Bab</span>
+            <span class="mini-stat-label">Materi Akhlak Digital</span>
+          </div>
+          <div class="mini-stat-box">
+            <span class="mini-stat-num">4 Adegan</span>
+            <span class="mini-stat-label">Animasi "Pikir Sebelum Klik"</span>
+          </div>
+          <div class="mini-stat-box">
+            <span class="mini-stat-num">5 Soal</span>
+            <span class="mini-stat-label">Kuis Studi Kasus &amp; Evaluasi</span>
+          </div>
+          <div class="mini-stat-box">
+            <span class="mini-stat-num">Kelompok 3</span>
+            <span class="mini-stat-label">Tim Pengembang UIN SMH</span>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <button type="button" class="btn-primary" onclick="navigateTo('materi')">📖 Mulai Belajar (6 Bab)</button>
+          <button type="button" class="btn-secondary" onclick="navigateTo('video')">🎬 Tonton Video 4 Adegan</button>
+          <button type="button" class="btn-secondary" onclick="navigateTo('kuis')">✍️ Latihan Kuis</button>
+          <button type="button" class="btn-secondary" onclick="navigateTo('rangkuman')">📌 Rangkuman &amp; Refleksi</button>
+          <button type="button" class="btn-secondary" onclick="navigateTo('profil')">👥 Profil &amp; Daftar Pustaka</button>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="info-card" onclick="navigateTo('materi')">
+          <span class="card-kicker">MODUL BELAJAR</span>
+          <h3>6 Bab Materi Akhlak Digital</h3>
+          <p>
+            Pelajari hakikat akhlak bermedia sosial, konsep tabayun, bahaya hoaks &amp; ghibah digital,
+            <em>qaulan layyinan</em>, menjaga aib/privasi, dan menjadi pelopor kebaikan digital.
           </p>
+          <span class="card-link">Buka Materi →</span>
+        </div>
+
+        <div class="info-card" onclick="navigateTo('video')">
+          <span class="card-kicker">ANIMASI 3D • DURASI 1:50</span>
+          <h3>Video "Pikir Sebelum Klik"</h3>
+          <p>
+            Ikuti kisah Ahmad menghadapi pesan berantai di grup kelas dengan sinkronisasi 4 adegan
+            (<code>0:00</code>, <code>0:25</code>, <code>0:55</code>, <code>1:25</code>) serta sinopsis dan pesan moral.
+          </p>
+          <span class="card-link">Buka Video →</span>
+        </div>
+
+        <div class="info-card" onclick="navigateTo('kuis')">
+          <span class="card-kicker">EVALUASI PEMAHAMAN</span>
+          <h3>Kuis Studi Kasus &amp; Skor</h3>
+          <p>
+            Uji ketepatan sikapmu menghadapi hoaks, provokasi, dan etika berkomentar di media sosial
+            serta lihat skor dan pembahasannya.
+          </p>
+          <span class="card-link">Mulai Kuis →</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: 6 BAB MATERI -->
+    <section id="view-materi" class="view-section">
+      <div class="section-header-row">
+        <div>
+          <span class="section-kicker">ELEMEN AKHLAK • FASE F</span>
+          <h2>Materi Pembelajaran (6 Bab)</h2>
+        </div>
+        <button type="button" class="btn-back" onclick="navigateTo('home')">← Kembali</button>
+      </div>
+
+      <div class="materi-layout">
+        <aside id="babListContainer" class="bab-sidebar"></aside>
+        <article id="babContentContainer" class="bab-content-card"></article>
+      </div>
+    </section>
+
+    <!-- VIEW 3: VIDEO PEMBELAJARAN & SINKRONISASI 4 ADEGAN -->
+    <section id="view-video" class="view-section">
+      <div class="section-header-row">
+        <div>
+          <span class="section-kicker">MEDIA ANIMASI INTERAKTIF</span>
+          <h2>Video Pembelajaran: "Pikir Sebelum Klik"</h2>
+        </div>
+        <button type="button" class="btn-back" onclick="navigateTo('home')">← Kembali</button>
+      </div>
+
+      <div class="video-panel">
+        <div class="video-top-bar">
+          <div>
+            <span class="mini-badge">DURASI 1:50 (110 DETIK) • SINKRONISASI 4 ADEGAN</span>
+            <h3 id="currentVideoSceneHeading">Adegan 1: Pesan Berantai Mengejutkan di Grup</h3>
+          </div>
+          <div id="videoTimestampBadge" class="timestamp-pill">0:00 / 1:50</div>
+        </div>
+
+        <div class="video-stage">
+          <video id="adabnetVideo" src="video-adabnet.mp4" controls preload="metadata">
+            Browser Anda tidak mendukung pemutar video HTML5.
+          </video>
+        </div>
+
+        <div class="video-nav-controls">
+          <button type="button" id="btnPrevScene" class="btn-nav-step">← Adegan Sebelumnya</button>
+          <span id="sceneStepCounter" class="step-counter">Adegan 1 dari 4</span>
+          <button type="button" id="btnNextScene" class="btn-nav-step">Adegan Berikutnya →</button>
+        </div>
+
+        <div id="sceneSelectorGrid" class="scene-selector-grid">
+          <button type="button" class="scene-card-btn is-active" data-scene="0" data-time="0">
+            <span class="scene-time-tag">0:00</span>
+            <span class="scene-card-title">1. Pesan Berantai Mengejutkan di Grup</span>
+            <span class="scene-card-sub">Kabar menyudutkan tanpa sumber resmi</span>
+          </button>
+
+          <button type="button" class="scene-card-btn" data-scene="1" data-time="25">
+            <span class="scene-time-tag">0:25</span>
+            <span class="scene-card-title">2. Berhenti Sejenak &amp; Melakukan Tabayun</span>
+            <span class="scene-card-sub">QS. Al-Hujurat: 6, cek sumber &amp; tanya guru</span>
+          </button>
+
+          <button type="button" class="scene-card-btn" data-scene="2" data-time="55">
+            <span class="scene-time-tag">0:55</span>
+            <span class="scene-card-title">3. Klarifikasi Santun &amp; Menjaga Ukhuwah</span>
+            <span class="scene-card-sub">Qaulan layyinan &amp; meredam provokasi</span>
+          </button>
+
+          <button type="button" class="scene-card-btn" data-scene="3" data-time="85">
+            <span class="scene-time-tag">1:25</span>
+            <span class="scene-card-title">4. Pesan Moral — Pikir Sebelum Klik</span>
+            <span class="scene-card-sub">Saring sebelum sharing &amp; tebar maslahat</span>
+          </button>
+        </div>
+
+        <div class="scene-active-detail">
+          <div class="scene-detail-meta">
+            <span id="sceneRangeTag" class="scene-range-badge">Rentang Waktu: 0:00 – 0:25</span>
+          </div>
+          <h4 id="sceneDetailHeading">Detail Adegan 1: Pesan Berantai Mengejutkan di Grup</h4>
+          <p id="sceneDetailText">
+            Ahmad menerima pesan berantai di grup WhatsApp kelas berisi kabar mengejutkan yang menyudutkan teman tanpa sumber resmi.
+          </p>
+          <div id="sceneNarrationText" class="narration-box">
+            <strong>Narasi:</strong> "Suatu hari di kelas, Ahmad menerima pesan berantai di grup WhatsApp berisi kabar mengejutkan yang menyudutkan temannya, padahal pesannya tidak jelas asal-usulnya."
+          </div>
+          <div id="sceneFocusList" class="focus-points-box"></div>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
-        <button onclick="goToScreen('screen-intro')" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold transition">
-          ← Kembali
-        </button>
-        <button onclick="enterMainMenu()" class="px-7 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-emerald-600/25 transition">
-          Masuk ke Menu Utama 🧭
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       3. SHELL UTAMA APLIKASI (HEADER + KONTEN MENU + FOOTER)
-       ========================================================= -->
-  <div id="app-shell" class="hidden flex-1 flex flex-col">
-    <!-- Top Navbar -->
-    <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur border-b border-slate-800">
-      <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3 cursor-pointer" onclick="openMenu('home')">
-          <img
-            src="logo-adabnet.jpg"
-            alt="Logo AdabNet"
-            class="w-10 h-10 rounded-xl object-cover border border-emerald-500/40 shadow"
-            onerror="this.style.display='none';"
-          />
-          <div>
-            <div class="font-extrabold text-base sm:text-lg text-white leading-none">
-              Adab<span class="text-emerald-400">Net</span>
-            </div>
-            <div class="text-[11px] text-slate-400">PAI Kelas XI • Elemen Akhlak</div>
-          </div>
-        </div>
-
-        <!-- Status Progress & Tombol Navigasi Cepat -->
-        <div class="flex items-center gap-2 sm:gap-3">
-          <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-xs">
-            <span class="text-slate-400">Materi:</span>
-            <span id="hudMateriProgress" class="font-bold text-emerald-400">0/6 Bab</span>
-          </div>
-          <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-xs">
-            <span class="text-slate-400">Skor Kuis:</span>
-            <span id="hudQuizScore" class="font-bold text-amber-400">Belum</span>
-          </div>
-          <button onclick="openMenu('home')" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white transition">
-            🏠 Menu Utama
-          </button>
-          <button onclick="openExitConfirm()" class="px-3.5 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/30 text-xs font-semibold text-rose-300 transition">
-            ✕ Keluar
-          </button>
+      <!-- SINOPSIS & PESAN MORAL VIDEO -->
+      <div class="synopsis-card">
+        <h3>Sinopsis &amp; Pesan Moral Video</h3>
+        <p>
+          Video animasi <em>"Pikir Sebelum Klik"</em> menceritakan tokoh <strong>Ahmad</strong>, seorang pelajar SMA/MA
+          kelas XI, yang menerima pesan berantai bernada provokatif dan menyudutkan teman di grup kelas tanpa sumber
+          yang jelas. Alih-alih langsung ikut menyebarkan, Ahmad berhenti sejenak, mengingat perintah <strong>tabayun</strong>
+          dalam QS. Al-Hujurat ayat 6, memeriksa tanggal dan asal informasi, lalu menanyakan kebenarannya kepada guru pembina.
+        </p>
+        <p>
+          Setelah dipastikan bahwa kabar tersebut tidak benar (hoaks), Ahmad menuliskan klarifikasi dengan tutur kata
+          yang lembut dan menenangkan (<em>qaulan layyinan</em>) di grup kelas sehingga suasana kembali kondusif,
+          kesalahpahaman teratasi, dan ukhuwah antarteman tetap terjaga.
+        </p>
+        <blockquote class="moral-quote">
+          "Saring sebelum sharing! Jadilah pelopor kebaikan digital yang menjaga lisan dan jari, menutup aib sesama, serta menebarkan maslahat di media sosial."
+        </blockquote>
+        <div class="video-footer-actions">
+          <button type="button" class="btn-primary" onclick="navigateTo('rangkuman')">Lanjut ke Rangkuman Materi →</button>
+          <button type="button" class="btn-secondary" onclick="navigateTo('kuis')">Kerjakan Kuis Sekarang</button>
         </div>
       </div>
-    </header>
+    </section>
 
-    <!-- Kontainer Utama -->
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+    <!-- VIEW 4: KUIS INTERAKTIF -->
+    <section id="view-kuis" class="view-section">
+      <div class="section-header-row">
+        <div>
+          <span class="section-kicker">EVALUASI PEMAHAMAN</span>
+          <h2>Kuis Akhlak Bermedia Sosial &amp; Tabayun</h2>
+        </div>
+        <button type="button" class="btn-back" onclick="navigateTo('home')">← Kembali</button>
+      </div>
 
-      <!-- =====================================================
-           MENU UTAMA (9 HUB NAVIGASI SESUAI FLOWCHART)
-           ===================================================== -->
-      <section id="view-home" class="menu-view space-y-6 animate-fadeIn">
-        <div class="bg-gradient-to-r from-emerald-900/50 via-slate-900 to-teal-900/40 border border-emerald-500/25 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div class="flex items-center gap-4">
-            <img
-              src="logo-adabnet.jpg"
-              alt="Logo AdabNet"
-              class="hidden sm:block w-16 h-16 rounded-2xl object-cover border border-emerald-500/30 shrink-0"
-              onerror="this.style.display='none';"
-            />
-            <div class="space-y-1.5">
-              <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Navigasi Utama Pembelajaran</span>
-              <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Menu Utama AdabNet</h2>
-              <p class="text-sm text-slate-300 max-w-2xl">
-                Silakan pilih menu pembelajaran di bawah ini secara berurutan mulai dari Petunjuk, Tujuan Pembelajaran, Materi (6 Bab), Studi Kasus, Kuis Evaluasi, Video Pembelajaran, hingga Rangkuman.
-              </p>
-            </div>
-          </div>
-          <button onclick="openMenu('materi')" class="shrink-0 px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-600/25 transition">
-            Mulai Belajar Bab 1 →
-          </button>
+      <div id="quizContainer" class="quiz-card"></div>
+    </section>
+
+    <!-- VIEW 5: RANGKUMAN & REFLEKSI -->
+    <section id="view-rangkuman" class="view-section">
+      <div class="section-header-row">
+        <div>
+          <span class="section-kicker">PENUTUP MATERI</span>
+          <h2>Rangkuman &amp; Komitmen Akhlak Digital</h2>
+        </div>
+        <button type="button" class="btn-back" onclick="navigateTo('home')">← Kembali</button>
+      </div>
+
+      <div class="rangkuman-card">
+        <h3>Poin Utama Pembelajaran</h3>
+        <ul class="rangkuman-list">
+          <li><strong>Tabayun (QS. Al-Hujurat: 6):</strong> Meneliti, mengklarifikasi, dan memastikan kebenaran berita sebelum memercayai atau meneruskannya.</li>
+          <li><strong>Menjaga Lisan &amp; Jari:</strong> Menghindari penyebaran hoaks, fitnah, ujaran kebencian, perundungan siber, serta membuka aib orang lain.</li>
+          <li><strong>Qaulan Layyinan:</strong> Menyampaikan klarifikasi, nasihat, dan tanggapan dengan bahasa yang lembut, objektif, dan menenangkan.</li>
+          <li><strong>Maslahat &amp; Ukhuwah:</strong> Menjadikan ruang digital sebagai sarana belajar, dakwah positif, dan mempererat persaudaraan.</li>
+        </ul>
+
+        <h3>Ceklis Refleksi &amp; Komitmen Harian Siswa</h3>
+        <div class="reflection-list">
+          <label class="reflection-item">
+            <input type="checkbox" class="ref-check" onchange="updateReflectionStatus()" />
+            <span>Saya akan memeriksa sumber dan tanggal informasi sebelum meneruskan pesan di grup chat atau media sosial.</span>
+          </label>
+          <label class="reflection-item">
+            <input type="checkbox" class="ref-check" onchange="updateReflectionStatus()" />
+            <span>Saya akan menahan jari dari berkomentar kasar, menyindir, atau menyebarkan aib teman di ruang digital.</span>
+          </label>
+          <label class="reflection-item">
+            <input type="checkbox" class="ref-check" onchange="updateReflectionStatus()" />
+            <span>Saya akan menanyakan informasi yang meragukan kepada guru, orang tua, atau sumber rujukan resmi.</span>
+          </label>
+          <label class="reflection-item">
+            <input type="checkbox" class="ref-check" onchange="updateReflectionStatus()" />
+            <span>Saya akan membantu meluruskan informasi keliru secara santun agar ukhuwah di kelas tetap terjaga.</span>
+          </label>
         </div>
 
-        <!-- Grid 9 Menu Utama -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <!-- 1. Petunjuk Penggunaan -->
-          <button onclick="openMenu('petunjuk')" class="menu-card text-left p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-emerald-500/50 transition group">
-            <div class="flex items-center justify-between mb-3">
-              <span class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center text-2xl">📘</span>
-              <span class="text-xs font-bold text-slate-500 group-hover:text-emerald-400">Menu 01</span>
-            </div>
-            <h3 class="font-bold text-base text-white group-hover:text-emerald-300">1. Petunjuk Penggunaan</h3>
-            <p class="text-xs text-slate-400 mt-1 leading-relaxed">Panduan navigasi tombol, alur belajar mandiri, serta ketentuan ketuntasan kuis.</p>
-          </button>
-
-          <!-- 2. CP dan TP -->
-          <button onclick="openMenu('cptp')" class="menu-card text-left p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-emerald-500/50 transition group">
-            <div class="flex items-center justify-between mb-3">
-              <span class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-2xl">🎯</span>
-              <span class="text-xs font-bold text-slate-500 group-hover:text-emerald-400">Menu 02</span>
-            </div>
-            <h3 class="font-bold text-base text-white group-hover:text-emerald-300">2. CP dan TP</h3>
-            <p class="text-xs text-slate-400 mt-1 leading-relaxed">Capaian Pembelajaran (CP) Elemen Akhlak dan Tujuan Pembelajaran (TP) PAI Kelas XI.</p>
-          </button>
-
-          <!-- 3. Materi (6 Bab Buku Teks) -->
-          <button onclick="openMenu('materi')" class="menu-card text-left p-5 rounded-2xl bg-slate-900 border border-emerald-500/30 hover:border-emerald-400 transition group relative overflow-hidden">
-            <div class="flex items-center justify-between mb-3">
-              <span class="w-11 h-11 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl">📚</span>
-              <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">6 Bab Inti</span>
-            </div>
-            <h3 class="font-bold text-base text-white group-hover:text-emerald-300">3. Materi Pembelajaran</h3>
-            <p class="text-xs text-slate-400 mt-1 leading-relaxed">Buku teks lengkap: Urgensi, Dalil Qur'an & Hadis, Penyakit Sosial Digital, Prinsip Adab, Maslahat, dan Kampanye.</p>
-          </button>
-
-          <!-- 4. Studi Kasus -->
-          <button onclick="openMenu('kasus')" class="menu-card text-left p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-emerald-500/50 transition group">
-            <div class="flex items-center justify-between mb-3">
-              <span class="w-11 h-11 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center text-2xl">🧩</span>
-              <span class="text-xs font-bold text-slate-500 group-hover:text-emerald-400">Menu 04</span>
-            </div>
-            <h3 class="font-bold text-base text-white group-hover:text-emerald-300">4. Studi Kasus Interaktif</h3>
-            <p class="text-xs text-slate-400 mt-1 leading-relaxed">3 skenario nyata media sosial: hoaks grup WA, tangkapan layar aib, dan komentar kasar.</p>
-          </button>
-
-          <!-- 5. Kuis -->
-          <button onclick="openMenu('kuis')" class="menu-card text-left p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-emerald-500/50 transition group">
-            <div class="flex items-center justify-between mb-3">
-              <span class="w-11 h-11 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center text-2xl">🏆</span>
-              <span class="text-xs font-bold text-slate-500 group-hover:text-emerald-400">KKM ≥ 70</span>
-            </div>
-            <h3 class="font-bold text-base text-white group-hover:text-emerald-300">5. Kuis Evaluasi</h3>
-            <p class="text-xs text-slate-400 mt-1 leading-relaxed">10 soal pilihan ganda interaktif dilengkapi skor otomatis dan umpan balik ketuntasan.</p>
-          </button>
-
-          <!-- 6. Video Pembelajaran -->
-          <button onclick="openMenu('video')" class="menu-card text-left p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-emerald-500/50 transition group">
-            <div class="flex items-center justify-between mb-3">
-              <span class="w-11 h-11 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center text-2xl">🎬</span>
-              <span class="text-xs font-bold text-slate-500 group-hover:text-emerald-400">Menu 06</span>
-            </div>
-            <h3 class="font-bold text-base text-white group-hover:text-emerald-300">6. Video Pembelajaran</h3>
-            <p class="text-xs text-slate-400 mt-1 leading-relaxed">Animasi edukasi “Pikir Sebelum Klik” tentang praktik tabayun sebelum membagikan pesan.</p>
-          </button>
-
-          <!-- 7. Rangkuman -->
-          <button onclick="openMenu('rangkuman')" class="menu-card text-left p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-emerald-500/50 transition group">
-            <div class="flex items-center justify-between mb-3">
-              <span class="w-11 h-11 rounded-xl bg-teal-500/15 text-teal-400 flex items-center justify-center text-2xl">📝</span>
-              <span class="text-xs font-bold text-slate-500 group-hover:text-emerald-400">Menu 07</span>
-            </div>
-            <h3 class="font-bold text-base text-white group-hover:text-emerald-300">7. Rangkuman Materi</h3>
-            <p class="text-xs text-slate-400 mt-1 leading-relaxed">Intisari konsep etika digital, dalil naqli, dan prinsip Saring Sebelum Sharing.</p>
-          </button>
-
-          <!-- 8. Profil -->
-          <button onclick="openMenu('profil')" class="menu-card text-left p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-emerald-500/50 transition group">
-            <div class="flex items-center justify-between mb-3">
-              <span class="w-11 h-11 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-2xl">👤</span>
-              <span class="text-xs font-bold text-slate-500 group-hover:text-emerald-400">Menu 08</span>
-            </div>
-            <h3 class="font-bold text-base text-white group-hover:text-emerald-300">8. Profil Pengembang</h3>
-            <p class="text-xs text-slate-400 mt-1 leading-relaxed">Informasi identitas mata pelajaran, pengembang media, dan daftar pustaka rujukan.</p>
-          </button>
-
-          <!-- 9. Keluar -->
-          <button onclick="openExitConfirm()" class="menu-card text-left p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-rose-500/50 transition group">
-            <div class="flex items-center justify-between mb-3">
-              <span class="w-11 h-11 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center text-2xl">🚪</span>
-              <span class="text-xs font-bold text-slate-500 group-hover:text-rose-400">Menu 09</span>
-            </div>
-            <h3 class="font-bold text-base text-white group-hover:text-rose-300">9. Keluar</h3>
-            <p class="text-xs text-slate-400 mt-1 leading-relaxed">Mengakhiri sesi belajar dan menuju halaman penutup beserta doa kafaratul majelis.</p>
-          </button>
+        <div id="reflectionStatusBox" class="reflection-status-box">
+          Komitmen terpilih: <strong>0/4 poin</strong>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- =====================================================
-           VIEW 1: PETUNJUK PENGGUNAAN
-           ===================================================== -->
-      <section id="view-petunjuk" class="menu-view hidden space-y-5 animate-pop">
-        <div class="flex items-center justify-between">
-          <div>
-            <span class="text-xs font-bold uppercase text-sky-400">Panduan Aplikasi</span>
-            <h2 class="text-2xl font-bold text-white">📘 Petunjuk Penggunaan AdabNet</h2>
-          </div>
-          <button onclick="openMenu('home')" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700">← Kembali</button>
+    <!-- VIEW 6: PROFIL & DAFTAR PUSTAKA -->
+    <section id="view-profil" class="view-section">
+      <div class="section-header-row">
+        <div>
+          <span class="section-kicker">IDENTITAS MEDIA</span>
+          <h2>Profil &amp; Daftar Pustaka</h2>
         </div>
+        <button type="button" class="btn-back" onclick="navigateTo('home')">← Kembali</button>
+      </div>
 
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-              <div class="font-bold text-emerald-400 text-sm">1. Baca Tujuan Pembelajaran (CP & TP)</div>
-              <p class="text-xs text-slate-300 leading-relaxed">Pahami terlebih dahulu kompetensi yang harus dicapai pada elemen Akhlak sebelum memasuki materi inti.</p>
-            </div>
-            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-              <div class="font-bold text-emerald-400 text-sm">2. Pelajari 6 Bab Materi Secara Berurutan</div>
-              <p class="text-xs text-slate-300 leading-relaxed">Baca uraian buku teks dari Bab 1 hingga Bab 6. Di akhir Bab 6 terdapat konfirmasi pemahaman untuk mengulang atau lanjut.</p>
-            </div>
-            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-              <div class="font-bold text-emerald-400 text-sm">3. Analisis Studi Kasus Nyata</div>
-              <p class="text-xs text-slate-300 leading-relaxed">Pilih tindakan terbaik pada 3 skenario masalah media sosial dan pelajari umpan balik dalilnya.</p>
-            </div>
-            <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1">
-              <div class="font-bold text-emerald-400 text-sm">4. Kerjakan Kuis Evaluasi (KKM ≥ 70)</div>
-              <p class="text-xs text-slate-300 leading-relaxed">Isi nama lengkap lalu jawab 10 soal. Jika nilai ≥ 70, lanjut ke Video Pembelajaran; jika &lt; 70, ulangi materi.</p>
-            </div>
+      <div class="profil-wrapper-card">
+        <div class="top-two-grid">
+          <div class="sub-box">
+            <span class="sub-box-title">IDENTITAS MEDIA PEMBELAJARAN</span>
+            <p><strong>Nama Aplikasi:</strong> AdabNet (Media Interaktif PAI)</p>
+            <p><strong>Mata Pelajaran:</strong> Pendidikan Agama Islam &amp; Budi Pekerti</p>
+            <p><strong>Jenjang / Fase:</strong> SMA/MA Kelas XI (Fase F)</p>
+            <p><strong>Elemen:</strong> Akhlak (Etika Digital &amp; Bermedia Sosial)</p>
+            <p><strong>Judul Video:</strong> Pikir Sebelum Klik (Durasi 1:50 • 4 Adegan)</p>
           </div>
 
-          <div class="pt-3 border-t border-slate-800 flex justify-end">
-            <button onclick="openMenu('cptp')" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-sm font-bold text-white">
-              Lanjut ke CP dan TP →
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- =====================================================
-           VIEW 2: CP DAN TP
-           ===================================================== -->
-      <section id="view-cptp" class="menu-view hidden space-y-5 animate-pop">
-        <div class="flex items-center justify-between">
-          <div>
-            <span class="text-xs font-bold uppercase text-amber-400">Kurikulum Merdeka • Fase F</span>
-            <h2 class="text-2xl font-bold text-white">🎯 Capaian & Tujuan Pembelajaran</h2>
-          </div>
-          <button onclick="openMenu('home')" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700">← Kembali</button>
-        </div>
-
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-6">
-          <div class="p-5 rounded-2xl bg-emerald-950/35 border border-emerald-500/30 space-y-2">
-            <h3 class="text-sm font-bold uppercase tracking-wider text-emerald-300">Capaian Pembelajaran (CP) — Elemen Akhlak</h3>
-            <p class="text-sm text-slate-200 leading-relaxed">
-              Peserta didik mampu menganalisis manfaat menghindari akhlak madzmumah dan membiasakan akhlak mahmudah dalam kehidupan sehari-hari serta ruang digital; memahami adab menggunakan media sosial berdasarkan dalil Al-Qur'an dan Hadis; serta menyajikannya dalam bentuk kampanye literasi digital yang santun dan bertanggung jawab.
-            </p>
-          </div>
-
-          <div class="space-y-3">
-            <h3 class="text-sm font-bold uppercase tracking-wider text-amber-300">Tujuan Pembelajaran (TP)</h3>
-            <ul class="space-y-2.5 text-sm text-slate-300">
-              <li class="flex items-start gap-2.5">
-                <span class="text-emerald-400 font-bold">1.</span>
-                <span>Menjelaskan pengertian, hukum muamalah, dan urgensi etika digital dalam perspektif Islam.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-emerald-400 font-bold">2.</span>
-                <span>Membaca, mengartikan, dan menyimpulkan kandungan dalil Al-Qur'an dan Hadis tentang adab bermedia sosial (QS. Al-Hujurat: 6, 11–12, QS. Al-Isra': 36, QS. Qaf: 18, dan Hadis terkait).</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-emerald-400 font-bold">3.</span>
-                <span>Mengidentifikasi jenis-jenis penyakit sosial di dunia digital (hoaks, cyberbullying, ghibah, hate speech, riya', pelanggaran privasi) serta dampaknya.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-emerald-400 font-bold">4.</span>
-                <span>Menerapkan prinsip adab bermedia sosial (tabayun, jujur, santun/qaulan karima, menutup aib, dan menghargai hak cipta) dalam kehidupan sehari-hari.</span>
-              </li>
-              <li class="flex items-start gap-2.5">
-                <span class="text-emerald-400 font-bold">5.</span>
-                <span>Menganalisis maslahat penerapan etika digital dan merancang sikap bijak sebagai pelopor kebaikan di media sosial.</span>
-              </li>
+          <div class="sub-box">
+            <span class="sub-box-title">DAFTAR RUJUKAN UTAMA</span>
+            <ul class="rujukan-list">
+              <li>Al-Qur'an dan Terjemahnya, Kementerian Agama RI.</li>
+              <li>Buku Siswa &amp; Buku Guru PAI Kelas XI, Kemendikbudristek.</li>
+              <li>Fatwa MUI No. 24 Tahun 2017 tentang Hukum dan Pedoman Bermuamalah melalui Media Sosial.</li>
+              <li>UU RI No. 11 Tahun 2008 &amp; Perubahannya tentang Informasi dan Transaksi Elektronik (UU ITE).</li>
             </ul>
           </div>
-
-          <div class="pt-3 border-t border-slate-800 flex justify-end">
-            <button onclick="openMenu('materi')" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-sm font-bold text-white">
-              Mulai Materi Bab 1 →
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- =====================================================
-           VIEW 3: MATERI PEMBELAJARAN (6 BAB BUKU TEKS)
-           ===================================================== -->
-      <section id="view-materi" class="menu-view hidden space-y-5 animate-pop">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span class="text-xs font-bold uppercase text-emerald-400">Buku Teks Digital Interaktif</span>
-            <h2 class="text-2xl font-bold text-white">📚 Materi: Adab & Etika Digital Islami</h2>
-          </div>
-          <button onclick="openMenu('home')" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700">← Menu Utama</button>
         </div>
 
-        <!-- Stepper 6 Bab -->
-        <div id="materiStepper" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2"></div>
-
-        <!-- Konten Buku Teks Per Bab (Di-render oleh script.js) -->
-        <div id="materiContentContainer" class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl"></div>
-      </section>
-
-      <!-- =====================================================
-           VIEW 4: STUDI KASUS INTERAKTIF
-           ===================================================== -->
-      <section id="view-kasus" class="menu-view hidden space-y-5 animate-pop">
-        <div class="flex items-center justify-between">
-          <div>
-            <span class="text-xs font-bold uppercase text-purple-400">Analisis Masalah Nyata</span>
-            <h2 class="text-2xl font-bold text-white">🧩 Studi Kasus Etika Digital</h2>
-          </div>
-          <button onclick="openMenu('home')" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700">← Kembali</button>
-        </div>
-
-        <div id="kasusContainer" class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8"></div>
-      </section>
-
-      <!-- =====================================================
-           VIEW 5: KUIS EVALUASI
-           ===================================================== -->
-      <section id="view-kuis" class="menu-view hidden space-y-5 animate-pop">
-        <div class="flex items-center justify-between">
-          <div>
-            <span class="text-xs font-bold uppercase text-indigo-400">Evaluasi Hasil Belajar</span>
-            <h2 class="text-2xl font-bold text-white">🏆 Kuis Evaluasi AdabNet</h2>
-          </div>
-          <button onclick="openMenu('home')" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700">← Kembali</button>
-        </div>
-
-        <div id="kuisContainer" class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8"></div>
-      </section>
-
-      <!-- =====================================================
-           VIEW 6: VIDEO PEMBELAJARAN ("PIKIR SEBELUM KLIK")
-           ===================================================== -->
-      <section id="view-video" class="menu-view hidden space-y-5 animate-pop">
-        <div class="flex items-center justify-between">
-          <div>
-            <span class="text-xs font-bold uppercase text-rose-400">Animasi Edukasi AdabNet</span>
-            <h2 class="text-2xl font-bold text-white">🎬 Video Pembelajaran: "Pikir Sebelum Klik"</h2>
-          </div>
-          <button onclick="openMenu('home')" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700">← Kembali</button>
-        </div>
-
-        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 space-y-5">
-          <!-- Pemutar Video MP4 Asli -->
-          <div class="rounded-2xl overflow-hidden bg-black border border-emerald-500/30 shadow-2xl">
-            <video id="adabnetVideoPlayer" class="w-full max-h-[480px] mx-auto" controls preload="metadata">
-              <source src="video-adabnet.mp4" type="video/mp4" />
-              Browser Anda tidak mendukung pemutar video HTML5.
-            </video>
-          </div>
-
-          <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1.5">
-            <h3 class="text-sm font-bold text-emerald-300">📌 Sinopsis & Pesan Moral Video</h3>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Mengisahkan seorang pelajar bernama Ahmad yang menerima pesan berantai mengejutkan di grup kelas, lalu menahan jarinya untuk bertabayun (QS. Al-Hujurat: 6) dengan mengecek sumber resmi dan memberikan klarifikasi santun.
-            </p>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800 text-xs text-slate-400">
-            <span>Pesan Moral: Saring sebelum sharing — terapkan tabayun dan berkata baik atau diam.</span>
-            <button onclick="openMenu('rangkuman')" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-semibold">
-              Lanjut ke Rangkuman Materi →
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- =====================================================
-           VIEW 7: RANGKUMAN MATERI
-           ===================================================== -->
-      <section id="view-rangkuman" class="menu-view hidden space-y-5 animate-pop">
-        <div class="flex items-center justify-between">
-          <div>
-            <span class="text-xs font-bold uppercase text-teal-400">Intisari Pembelajaran</span>
-            <h2 class="text-2xl font-bold text-white">📝 Rangkuman Materi AdabNet</h2>
-          </div>
-          <button onclick="openMenu('home')" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700">← Kembali</button>
-        </div>
-
-        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-4 text-sm text-slate-200 leading-relaxed">
-          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800">
-            <strong class="text-emerald-400">1. Hakikat Etika Digital:</strong> Bermedia sosial merupakan bagian dari muamalah yang terikat oleh syariat Islam. Setiap ketikan jari memiliki hukum yang sama dengan ucapan lisan (<em>al-kitabah ka al-khithab</em>) dan dicatat malaikat Raqib-Atid (QS. Qaf: 18).
-          </div>
-          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800">
-            <strong class="text-emerald-400">2. Kewajiban Tabayun:</strong> Setiap informasi yang diterima wajib diteliti kebenaran sumber dan datanya (QS. Al-Hujurat: 6 & QS. Al-Isra': 36) agar tidak terjerumus dalam penyebaran hoaks dan fitnah.
-          </div>
-          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800">
-            <strong class="text-emerald-400">3. Penyakit Sosial Digital:</strong> Hoaks, ghibah, namimah, perundungan siber (<em>cyberbullying</em>), ujaran kebencian SARA, riya'/flexing, doxing, dan judi online wajib dijauhi karena merusak kehormatan serta ukhuwah.
-          </div>
-          <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800">
-            <strong class="text-emerald-400">4. Prinsip Saring Sebelum Sharing:</strong> Pastikan setiap konten yang diunggah memenuhi 4 kriteria: <strong>Benar, Bermanfaat, Baik bahasanya (<em>qaulan karima/sadida</em>), dan Pantas</strong>.
-          </div>
-
-          <div class="pt-3 border-t border-slate-800 flex justify-between items-center">
-            <button onclick="openMenu('profil')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-cyan-300">
-              Lihat Profil Pengembang →
-            </button>
-            <button onclick="openExitConfirm()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-bold text-white">
-              Selesai Belajar • Penutup ✓
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- =====================================================
-           VIEW 8: PROFIL PENGEMBANG
-           ===================================================== -->
-      <section id="view-profil" class="menu-view hidden space-y-5 animate-pop">
-        <div class="flex items-center justify-between">
-          <div>
-            <span class="text-xs font-bold uppercase text-cyan-400">Identitas Media</span>
-            <h2 class="text-2xl font-bold text-white">👤 Profil & Daftar Pustaka</h2>
-          </div>
-          <button onclick="openMenu('home')" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700">← Kembali</button>
-        </div>
-
-        <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-            <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-1.5">
-              <div class="text-xs font-bold text-cyan-400 uppercase">Identitas Media Pembelajaran</div>
-              <p><strong>Nama Aplikasi:</strong> AdabNet (Media Interaktif PAI)</p>
-              <p><strong>Mata Pelajaran:</strong> Pendidikan Agama Islam & Budi Pekerti</p>
-              <p><strong>Jenjang / Fase:</strong> SMA/MA Kelas XI (Fase F)</p>
-              <p><strong>Elemen:</strong> Akhlak (Etika Digital & Bermedia Sosial)</p>
+        <!-- PROFIL TIM PENGEMBANG (KELOMPOK 3) -->
+        <div class="profil-kelompok-card">
+          <div class="profil-kelompok-header">
+            <div>
+              <span class="profil-kelompok-title">TIM PENGEMBANG (KELOMPOK 3)</span>
+              <p class="profil-kelompok-subtitle">UIN Sultan Maulana Hasanuddin Banten</p>
             </div>
-            <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-1.5">
-              <div class="text-xs font-bold text-emerald-400 uppercase">Daftar Rujukan Utama</div>
-              <ul class="text-xs text-slate-300 space-y-1 list-disc list-inside">
-                <li>Al-Qur'an dan Terjemahnya, Kementerian Agama RI.</li>
-                <li>Buku Siswa & Buku Guru PAI Kelas XI, Kemendikbudristek.</li>
-                <li>Fatwa MUI No. 24 Tahun 2017 tentang Hukum dan Pedoman Bermuamalah melalui Media Sosial.</li>
-                <li>UU RI No. 11 Tahun 2008 & Perubahannya tentang Informasi dan Transaksi Elektronik (UU ITE).</li>
-              </ul>
+            <span class="profil-kelompok-badge">6 Anggota</span>
+          </div>
+
+          <div class="profil-kelompok-grid">
+            <div class="anggota-item">
+              <div class="anggota-nomor">1</div>
+              <div class="anggota-info">
+                <h4>Novita Raihan Faradisa</h4>
+                <span>NIM. 231210073</span>
+              </div>
+            </div>
+
+            <div class="anggota-item">
+              <div class="anggota-nomor">2</div>
+              <div class="anggota-info">
+                <h4>Futuhatul Fazriyah</h4>
+                <span>NIM. 231210075</span>
+              </div>
+            </div>
+
+            <div class="anggota-item">
+              <div class="anggota-nomor">3</div>
+              <div class="anggota-info">
+                <h4>Muhamad Maulana Iqbal</h4>
+                <span>NIM. 231210085</span>
+              </div>
+            </div>
+
+            <div class="anggota-item">
+              <div class="anggota-nomor">4</div>
+              <div class="anggota-info">
+                <h4>Fauzul Kabier</h4>
+                <span>NIM. 231210100</span>
+              </div>
+            </div>
+
+            <div class="anggota-item">
+              <div class="anggota-nomor">5</div>
+              <div class="anggota-info">
+                <h4>Aini Mailani</h4>
+                <span>NIM. 231210102</span>
+              </div>
+            </div>
+
+            <div class="anggota-item">
+              <div class="anggota-nomor">6</div>
+              <div class="anggota-info">
+                <h4>Dhea Zahra Malika</h4>
+                <span>NIM. 231210103</span>
+              </div>
             </div>
           </div>
         </div>
-      </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="border-t border-slate-800/80 py-4 text-center text-xs text-slate-500">
-      AdabNet • Media Pembelajaran Interaktif PAI Kelas XI • Saring Sebelum Sharing
-    </footer>
-  </div>
-
-  <!-- =========================================================
-       MODAL KONFIRMASI KELUAR
-       ========================================================= -->
-  <div id="exitModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="max-w-md w-full bg-slate-900 border border-slate-700 rounded-3xl p-6 text-center space-y-5 animate-pop">
-      <div class="text-4xl">🚪</div>
-      <div class="space-y-1.5">
-        <h3 class="text-lg font-bold text-white">Yakin Ingin Mengakhiri Sesi Belajar?</h3>
-        <p class="text-xs text-slate-400">Kamu akan diarahkan ke halaman penutup dan doa kafaratul majelis.</p>
       </div>
-      <div class="flex justify-center gap-3">
-        <button onclick="closeExitConfirm()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200">
-          Batal
-        </button>
-        <button onclick="confirmExit()" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-bold text-white">
-          Ya, Keluar
-        </button>
-      </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- =========================================================
-       4. HALAMAN PENUTUP (CLOSING & DOA KAFARATUL MAJELIS)
-       ========================================================= -->
-  <section id="screen-closing" class="screen-view hidden min-h-screen flex flex-col items-center justify-center p-6 text-center">
-    <div class="max-w-2xl w-full bg-slate-900 border border-emerald-500/30 rounded-3xl p-8 space-y-6 shadow-2xl animate-fadeIn">
-      <div class="text-5xl">🤲✨</div>
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Alhamdulillahi Rabbil 'Alamin</h2>
-      <p class="text-sm text-slate-300 leading-relaxed">
-        Terima kasih telah menyelesaikan pembelajaran interaktif <strong>AdabNet</strong>. Semoga ilmu yang dipelajari menjadi amal jariyah dan membimbing jari-jemari kita untuk senantiasa menebar kebaikan di dunia digital.
-      </p>
+  </main>
 
-      <div class="p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-2">
-        <div class="text-xs font-bold text-emerald-400 uppercase">Doa Kafaratul Majelis</div>
-        <p class="arabic-text text-xl sm:text-2xl text-amber-200 leading-loose">
-          سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ
-        </p>
-        <p class="text-xs text-slate-400 italic">
-          “Mahasuci Engkau ya Allah, dengan memuji-Mu aku bersaksi bahwa tiada Tuhan selain Engkau, aku memohon ampun dan bertobat kepada-Mu.”
-        </p>
-      </div>
-
-      <button onclick="restartApp()" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-sm font-bold text-white shadow-lg transition">
-        ↺ Kembali ke Halaman Awal
-      </button>
-    </div>
-  </section>
+  <!-- FOOTER -->
+  <footer class="adabnet-footer">
+    AdabNet • Media Pembelajaran Interaktif PAI Kelas XI • Saring Sebelum Sharing
+  </footer>
 
   <script src="script.js"></script>
 </body>
