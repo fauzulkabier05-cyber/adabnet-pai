@@ -26,20 +26,18 @@
     <!-- Ruang atas penyeimbang -->
     <div class="h-4"></div>
 
-    <!-- Konten Tengah: Logo UIN + Identitas Kampus & Fakultas -->
+    <!-- Konten Tengah: Logo AdabNet x UIN + Identitas Kampus & Fakultas -->
     <div class="max-w-3xl mx-auto flex flex-col items-center text-center space-y-5 my-auto">
-      <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-3xl bg-white shadow-sm border border-slate-200/80 flex flex-col items-center justify-center p-4">
+      <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-3xl bg-slate-950 shadow-lg border border-slate-300 flex items-center justify-center p-3 overflow-hidden">
         <img
-          src="logo-uin.jpg"
-          alt="Logo UIN Sultan Maulana Hasanuddin Banten"
-          class="max-h-28 sm:max-h-32 w-auto object-contain"
+          src="logo-adabnet.jpg"
+          alt="Logo AdabNet Etika Digital Islami UIN SMH Banten"
+          class="w-full h-full object-contain rounded-2xl"
           onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
         />
-        <div class="hidden flex-col items-center justify-center select-none">
-          <span class="text-4xl sm:text-5xl font-black tracking-tight bg-gradient-to-tr from-amber-500 via-orange-500 to-rose-700 bg-clip-text text-transparent">
-            UIN
-          </span>
-          <span class="text-[11px] font-bold text-slate-500 mt-1">SMH Banten</span>
+        <div class="hidden flex-col items-center justify-center text-white select-none">
+          <span class="text-2xl font-extrabold text-emerald-400">AdabNet</span>
+          <span class="text-[11px] text-slate-300 mt-1">UIN SMH Banten</span>
         </div>
       </div>
 
@@ -52,7 +50,7 @@
           Fakultas Tarbiyah dan Ilmu Keguruan
         </p>
         <p class="text-xs font-semibold text-teal-800 pt-1">
-          Media Pembelajaran Interaktif AdabNet • PAI Kelas XI
+          AdabNet — Etika Digital Islami • Media Pembelajaran PAI Kelas XI
         </p>
       </div>
     </div>
@@ -114,9 +112,12 @@
     <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur border-b border-slate-800">
       <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3 cursor-pointer" onclick="openMenu('home')">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-xl shadow">
-            🕌
-          </div>
+          <img
+            src="logo-adabnet.jpg"
+            alt="Logo AdabNet"
+            class="w-10 h-10 rounded-xl object-cover border border-emerald-500/40 shadow"
+            onerror="this.style.display='none';"
+          />
           <div>
             <div class="font-extrabold text-base sm:text-lg text-white leading-none">
               Adab<span class="text-emerald-400">Net</span>
@@ -153,12 +154,20 @@
            ===================================================== -->
       <section id="view-home" class="menu-view space-y-6 animate-fadeIn">
         <div class="bg-gradient-to-r from-emerald-900/50 via-slate-900 to-teal-900/40 border border-emerald-500/25 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div class="space-y-1.5">
-            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Navigasi Utama Pembelajaran</span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Menu Utama AdabNet</h2>
-            <p class="text-sm text-slate-300 max-w-2xl">
-              Silakan pilih menu pembelajaran di bawah ini secara berurutan mulai dari Petunjuk, Tujuan Pembelajaran, Materi (6 Bab), Studi Kasus, Kuis Evaluasi, Video Pembelajaran, hingga Rangkuman.
-            </p>
+          <div class="flex items-center gap-4">
+            <img
+              src="logo-adabnet.jpg"
+              alt="Logo AdabNet"
+              class="hidden sm:block w-16 h-16 rounded-2xl object-cover border border-emerald-500/30 shrink-0"
+              onerror="this.style.display='none';"
+            />
+            <div class="space-y-1.5">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Navigasi Utama Pembelajaran</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Menu Utama AdabNet</h2>
+              <p class="text-sm text-slate-300 max-w-2xl">
+                Silakan pilih menu pembelajaran di bawah ini secara berurutan mulai dari Petunjuk, Tujuan Pembelajaran, Materi (6 Bab), Studi Kasus, Kuis Evaluasi, Video Pembelajaran, hingga Rangkuman.
+              </p>
+            </div>
           </div>
           <button onclick="openMenu('materi')" class="shrink-0 px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-lg shadow-emerald-600/25 transition">
             Mulai Belajar Bab 1 →
