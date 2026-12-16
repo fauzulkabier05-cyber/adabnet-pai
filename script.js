@@ -1,3 +1,4 @@
+// FILE: script.js
 const TOTAL_STEPS = 4;
 let currentStep = 0;
 let selectedPoinIdx = 0;
