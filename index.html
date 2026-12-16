@@ -26,18 +26,37 @@
     <!-- Ruang atas penyeimbang -->
     <div class="h-4"></div>
 
-    <!-- Konten Tengah: Logo AdabNet x UIN + Identitas Kampus & Fakultas -->
+    <!-- Konten Tengah: Logo UIN + Logo AdabNet + Identitas Kampus & Fakultas -->
     <div class="max-w-3xl mx-auto flex flex-col items-center text-center space-y-5 my-auto">
-      <div class="w-44 h-44 sm:w-52 sm:h-52 rounded-3xl bg-slate-950 shadow-lg border border-slate-300 flex items-center justify-center p-3 overflow-hidden">
-        <img
-          src="logo-adabnet.jpg"
-          alt="Logo AdabNet Etika Digital Islami UIN SMH Banten"
-          class="w-full h-full object-contain rounded-2xl"
-          onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-        />
-        <div class="hidden flex-col items-center justify-center text-white select-none">
-          <span class="text-2xl font-extrabold text-emerald-400">AdabNet</span>
-          <span class="text-[11px] text-slate-300 mt-1">UIN SMH Banten</span>
+      <div class="flex flex-wrap items-center justify-center gap-5 sm:gap-7">
+        <!-- Kotak Kiri: Logo UIN -->
+        <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-3xl bg-white shadow-sm border border-slate-200/80 flex flex-col items-center justify-center p-4">
+          <img
+            src="logo-uin.jpg"
+            alt="Logo UIN Sultan Maulana Hasanuddin Banten"
+            class="max-h-28 sm:max-h-32 w-auto object-contain"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+          />
+          <div class="hidden flex-col items-center justify-center select-none">
+            <span class="text-4xl sm:text-5xl font-black tracking-tight bg-gradient-to-tr from-amber-500 via-orange-500 to-rose-700 bg-clip-text text-transparent">
+              UIN
+            </span>
+            <span class="text-[11px] font-bold text-slate-500 mt-1">SMH Banten</span>
+          </div>
+        </div>
+
+        <!-- Kotak Kanan: Logo AdabNet -->
+        <div class="w-40 h-40 sm:w-48 sm:h-48 rounded-3xl bg-slate-950 shadow-md border border-slate-300 flex items-center justify-center p-3 overflow-hidden">
+          <img
+            src="logo-adabnet.jpg"
+            alt="Logo AdabNet Etika Digital Islami"
+            class="w-full h-full object-contain rounded-2xl"
+            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+          />
+          <div class="hidden flex-col items-center justify-center text-white select-none">
+            <span class="text-2xl font-extrabold text-emerald-400">AdabNet</span>
+            <span class="text-[11px] text-slate-300 mt-1">Etika Digital Islami</span>
+          </div>
         </div>
       </div>
 
