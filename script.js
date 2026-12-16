@@ -1,449 +1,368 @@
-const BAB_MATERI = [
+const TOTAL_STEPS = 4;
+let currentStep = 0;
+let selectedPoinIdx = 0;
+let activeBabIdx = 0;
+let activeSceneIdx = 0;
+const selesaiBabSet = new Set();
+const jawabanKuis = {};
+
+const POIN_PEMBAHASAN = [
   {
-    id: 1,
+    icon: "🛡️",
+    title: "1. Menjaga Kehormatan & Martabat (Hifzh al-'Irdh)",
+    shortDesc: "Melindungi harga diri sendiri maupun sesama pengguna dari penghinaan, fitnah, dan penyebaran aib.",
+    detailText:
+      "Islam sangat memuliakan kehormatan setiap manusia. Di ruang digital yang serba terbuka, satu unggahan yang merendahkan orang lain dapat tersebar luas dalam hitungan detik dan menghancurkan reputasi seseorang seumur hidup."
+  },
+  {
+    icon: "🕊️",
+    title: "2. Menjaga Keselamatan & Ketertiban Masyarakat",
+    shortDesc: "Mencegah perpecahan sosial akibat hoaks, provokasi SARA, dan ujaran kebencian di dunia maya.",
+    detailText:
+      "Informasi yang belum terverifikasi atau bernada provokatif berpotensi memicu ketegangan sosial dan kesalahpahaman massal. Sikap tabayun membantu menjaga ketenangan dan persaudaraan."
+  },
+  {
+    icon: "🕌",
+    title: "3. Sarana Ibadah & Dakwah Digital (Amar Ma'ruf)",
+    shortDesc: "Mengubah gawai dan akun media sosial menjadi ladang pahala jariyah yang mencerahkan.",
+    detailText:
+      "Dengan niat yang lurus serta ilmu dan adab yang baik, media sosial dapat dimanfaatkan untuk berbagi ilmu agama, nasihat kebaikan, dan konten positif yang bermanfaat."
+  },
+  {
+    icon: "🧠",
+    title: "4. Menjaga Kesehatan Mental & Produktivitas",
+    shortDesc: "Mengendalikan penggunaan gawai agar terhindar dari kecanduan, perbandingan sosial, dan kelalaian ibadah.",
+    detailText:
+      "Mengatur waktu layar (screen time) membantu pelajar tetap fokus belajar, menjaga keseimbangan emosi, dan menunaikan kewajiban ibadah tepat waktu."
+  }
+];
+
+const DAFTAR_BAB = [
+  {
     judul: "Bab 1: Hakikat Akhlak Bermedia Sosial",
-    dalil: "QS. Al-Isra' [17]: 36 — \"Dan janganlah kamu mengikuti sesuatu yang tidak kamu ketahui. Sesungguhnya pendengaran, penglihatan, dan hati, semuanya itu akan diminta pertanggungjawabannya.\"",
-    ringkasan:
-      "Media sosial merupakan ruang interaksi publik modern yang tetap berada dalam pengawasan Allah Swt. Setiap pesan yang ditulis, foto/video yang diunggah, maupun tombol bagikan yang ditekan merupakan bagian dari tanggung jawab moral seorang muslim.",
-    poin: [
-      "Ruang digital bukan ruang bebas tanpa aturan agama maupun etika sosial.",
-      "Jejak digital dapat bertahan lama dan berdampak pada diri sendiri serta orang lain.",
-      "Akhlak terpuji di dunia nyata harus tercermin pula di dunia maya."
-    ]
+    dalil: "QS. Al-Isra' [17]: 36 — \"Dan janganlah kamu mengikuti sesuatu yang tidak kamu ketahui...\"",
+    isi: "Setiap aktivitas digital berada di bawah pengawasan Allah Swt. dan memiliki konsekuensi moral maupun sosial."
   },
   {
-    id: 2,
-    judul: "Bab 2: Konsep Tabayun (QS. Al-Hujurat: 6)",
-    dalil: "QS. Al-Hujurat [49]: 6 — \"Wahai orang-orang yang beriman! Jika seseorang yang fasik datang kepadamu membawa suatu berita, maka telitilah kebenarannya, agar kamu tidak mencelakakan suatu kaum karena kebodohan (kecerobohan), yang akhirnya kamu menyesali perbuatanmu itu.\"",
-    ringkasan:
-      "Tabayun berarti meneliti secara cermat, memverifikasi sumber, dan memastikan kejelasan fakta sebelum memercayai atau meneruskan informasi kepada pihak lain.",
-    poin: [
-      "Periksa asal sumber berita, kredibilitas media, dan tanggal kejadian.",
-      "Waspadai judul sensasional, potongan video di luar konteks, dan pesan berantai tanpa rujukan.",
-      "Tanyakan kepada pihak berwenang, guru, atau rujukan resmi sebelum menyimpulkan."
-    ]
+    judul: "Bab 2: Tabayun dalam Menerima Informasi",
+    dalil: "QS. Al-Hujurat [49]: 6 — \"...jika seseorang yang fasik datang kepadamu membawa suatu berita, maka telitilah kebenarannya...\"",
+    isi: "Biasakan mengecek sumber, tanggal, dan konteks sebelum memercayai atau membagikan pesan berantai."
   },
   {
-    id: 3,
     judul: "Bab 3: Bahaya Hoaks, Fitnah & Ghibah Digital",
-    dalil: "Menyebarkan informasi palsu atau keburukan yang belum terbukti dapat merusak kehormatan, memicu permusuhan, dan merugikan banyak orang.",
-    ringkasan:
-      "Hoaks dan fitnah digital menyebar sangat cepat melalui fitur forward dan media sosial. Ikut menyebarkan informasi yang belum terverifikasi dapat menimbulkan dampak buruk berkepanjangan.",
-    poin: [
-      "Hoaks dapat memicu kepanikan, perpecahan, dan kerugian materi maupun psikologis.",
-      "Membahas kekurangan orang lain di grup chat termasuk bentuk ghibah jika tidak sesuai fakta atau merendahkan martabat.",
-      "Sikap bijak saat menerima informasi meragukan adalah berhenti menyebarkan."
-    ]
+    dalil: "Menyebarkan kabar tanpa fakta dapat merugikan sesama dan memicu konflik.",
+    isi: "Hentikan rantai hoaks dengan tidak meneruskan pesan yang belum terbukti kebenarannya."
   },
   {
-    id: 4,
-    judul: "Bab 4: Qaulan Layyinan & Etika Diskusi",
-    dalil: "QS. Taha [20]: 44 — \"Maka berbicaralah kamu berdua kepadanya (Fir'aun) dengan kata-kata yang lemah lembut, mudah-mudahan ia sadar atau takut.\"",
-    ringkasan:
-      "Qaulan layyinan adalah tutur kata yang lembut, santun, penuh hormat, dan menyentuh kesadaran tanpa merendahkan martabat lawan bicara.",
-    poin: [
-      "Gunakan bahasa yang sopan dan objektif saat meluruskan kekeliruan di grup kelas atau komentar.",
-      "Hindari sindiran tajam, ejekan, atau nada menghakimi yang memancing emosi.",
-      "Utamakan tujuan memperbaiki keadaan dan menjaga hubungan baik."
-    ]
+    judul: "Bab 4: Qaulan Layyinan & Etika Komunikasi",
+    dalil: "QS. Taha [20]: 44 — Bertutur kata dengan lemah lembut agar menyentuh kesadaran.",
+    isi: "Sampaikan klarifikasi dan tanggapan dengan bahasa yang santun dan menyejukkan."
   },
   {
-    id: 5,
     judul: "Bab 5: Menjaga Aib & Privasi Sesama",
-    dalil: "HR. Muslim — \"Barang siapa menutupi aib seorang muslim, maka Allah akan menutupi aibnya di dunia dan di akhirat.\"",
-    ringkasan:
-      "Menjaga privasi dan menutup aib orang lain merupakan bagian penting dari akhlak mulia, termasuk dalam penggunaan tangkapan layar (screenshot), foto, dan data pribadi.",
-    poin: [
-      "Jangan menyebarkan tangkapan layar chat pribadi atau aib teman ke media sosial.",
-      "Hormati privasi, foto, dan informasi pribadi orang lain.",
-      "Jika melihat kekeliruan teman, sampaikan secara bijak dan proporsional."
-    ]
+    dalil: "HR. Muslim — Menutupi aib sesama muslim mendatangkan pertolongan dan penjagaan dari Allah.",
+    isi: "Jangan menyebarkan tangkapan layar chat, foto, atau masalah pribadi orang lain tanpa izin."
   },
   {
-    id: 6,
-    judul: "Bab 6: Pelopor Kebaikan & Maslahat Digital",
-    dalil: "HR. Ahmad & Thabrani — \"Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia.\"",
-    ringkasan:
-      "Pelajar SMA/MA kelas XI diharapkan tidak hanya menjadi konsumen pasif, tetapi juga pelopor kebaikan digital yang menghadirkan konten edukatif, menenangkan, dan bermanfaat.",
-    poin: [
-      "Bagikan informasi yang valid, mendidik, dan membangun semangat positif.",
-      "Jadilah penyejuk di ruang diskusi saat muncul perbedaan pendapat atau isu sensitif.",
-      "Terapkan prinsip 'Pikir Sebelum Klik' dalam setiap aktivitas digital sehari-hari."
-    ]
+    judul: "Bab 6: Pelopor Kebaikan Digital",
+    dalil: "Sebaik-baik manusia adalah yang paling bermanfaat bagi orang lain.",
+    isi: "Gunakan ruang digital untuk menebarkan maslahat, literasi yang sehat, dan ukhuwah."
   }
 ];
 
-const SCENE_DATA = [
+const ADEGAN_VIDEO = [
   {
-    time: 0,
+    sec: 0,
     label: "0:00",
-    range: "0:00 – 0:25",
     heading: "Adegan 1: Pesan Berantai Mengejutkan di Grup",
-    detail:
-      "Ahmad menerima pesan berantai di grup WhatsApp kelas berisi kabar mengejutkan yang menyudutkan teman tanpa sumber resmi.",
-    narration:
-      "\"Suatu hari di kelas, Ahmad menerima pesan berantai di grup WhatsApp berisi kabar mengejutkan yang menyudutkan temannya, padahal pesannya tidak jelas asal-usulnya.\"",
-    focus: [
-      "Muncul pesan berantai yang memancing rasa kaget dan emosi di grup kelas.",
-      "Informasi belum memiliki sumber resmi maupun bukti yang dapat dipertanggungjawabkan."
-    ]
+    desc: "Ahmad menerima pesan berantai di grup WhatsApp kelas berisi kabar mengejutkan yang menyudutkan teman tanpa sumber resmi."
   },
   {
-    time: 25,
+    sec: 25,
     label: "0:25",
-    range: "0:25 – 0:55",
     heading: "Adegan 2: Berhenti Sejenak & Melakukan Tabayun",
-    detail:
-      "Teringat QS. Al-Hujurat ayat 6, Ahmad menahan jarinya, mengecek tanggal serta sumber berita, dan bertanya langsung kepada guru pembina.",
-    narration:
-      "\"Teringat perintah tabayun dalam QS. Al-Hujurat ayat 6, Ahmad menahan jarinya agar tidak ikut menyebarkan. Ia memeriksa tanggal dan sumber berita, lalu bertanya langsung kepada guru pembina untuk memastikan kebenarannya.\"",
-    focus: [
-      "Menahan jari agar tidak terburu-buru menekan tombol bagikan (share).",
-      "Melakukan tabayun dengan mengecek fakta dan meminta konfirmasi kepada guru pembina."
-    ]
+    desc: "Teringat QS. Al-Hujurat ayat 6, Ahmad menahan jarinya, mengecek tanggal serta sumber berita, dan bertanya langsung kepada guru pembina."
   },
   {
-    time: 55,
+    sec: 55,
     label: "0:55",
-    range: "0:55 – 1:25",
     heading: "Adegan 3: Klarifikasi Santun & Menjaga Ukhuwah",
-    detail:
-      "Setelah terbukti hoaks, Ahmad menyampaikan klarifikasi dengan bahasa yang lembut dan santun (qaulan layyinan) di grup agar teman-teman tidak terprovokasi.",
-    narration:
-      "\"Setelah terbukti bahwa kabar itu hoaks, Ahmad menyampaikan klarifikasi dengan tutur kata yang lembut dan santun—qaulan layyinan—di grup kelas agar teman-temannya tidak terprovokasi dan ukhuwah tetap terjaga.\"",
-    focus: [
-      "Menyampaikan fakta klarifikasi dengan tutur kata yang lembut dan menenangkan.",
-      "Meredam potensi kesalahpahaman dan menjaga ukhuwah antarteman."
-    ]
+    desc: "Setelah terbukti hoaks, Ahmad menyampaikan klarifikasi dengan bahasa yang lembut dan santun (qaulan layyinan) di grup agar teman-teman tidak terprovokasi."
   },
   {
-    time: 85,
+    sec: 85,
     label: "1:25",
-    range: "1:25 – 1:50",
     heading: "Adegan 4: Pesan Moral — Pikir Sebelum Klik",
-    detail:
-      "Saring sebelum sharing! Jadilah pelopor kebaikan digital yang menjaga lisan dan jari, menutup aib sesama, serta menebarkan maslahat di media sosial.",
-    narration:
-      "\"Saring sebelum sharing. Jadilah pelopor kebaikan digital yang menjaga lisan dan jari, menutup aib sesama, serta menebarkan maslahat di media sosial.\"",
-    focus: [
-      "Membiasakan saring sebelum sharing sebelum membagikan informasi apa pun.",
-      "Menjaga lisan/jari, menutup aib sesama, dan menebarkan maslahat."
-    ]
+    desc: "Saring sebelum sharing! Jadilah pelopor kebaikan digital yang menjaga lisan dan jari, menutup aib sesama, serta menebarkan maslahat di media sosial."
   }
 ];
 
-const QUIZ_QUESTIONS = [
+const SOAL_KUIS = [
   {
-    question: "1. Apa langkah pertama yang paling tepat saat menerima kabar mengejutkan di grup kelas tanpa sumber jelas?",
-    options: [
-      "Langsung meneruskan ke grup lain agar teman-teman ikut waspada",
-      "Menahan diri, memeriksa sumber dan tanggal berita, lalu melakukan tabayun",
-      "Membalas dengan emosi agar pengirim pesan merasa bersalah"
+    q: "1. Sikap paling tepat saat mendapat pesan berantai mengejutkan tanpa sumber resmi adalah...",
+    opts: [
+      "Langsung meneruskan ke grup lain",
+      "Menahan diri, melakukan tabayun, dan mengecek kebenarannya",
+      "Membalas dengan nada marah"
     ],
-    answer: 1,
-    explanation: "Sikap utama dalam tabayun adalah menahan diri, meneliti sumber/fakta, dan memverifikasi sebelum menyebarkan."
+    ans: 1
   },
   {
-    question: "2. Ayat Al-Qur'an yang menjadi dasar utama sikap tabayun saat menerima berita adalah...",
-    options: [
-      "QS. Al-Hujurat ayat 6",
-      "QS. Al-Baqarah ayat 2",
-      "QS. An-Nas ayat 1"
-    ],
-    answer: 0,
-    explanation: "QS. Al-Hujurat [49]: 6 memerintahkan orang beriman untuk meneliti kebenaran berita agar tidak mencelakakan suatu kaum karena kecerobohan."
+    q: "2. Dalil utama tentang perintah tabayun saat menerima berita terdapat pada...",
+    opts: ["QS. Al-Hujurat ayat 6", "QS. Al-Ikhlas ayat 1", "QS. Al-Fatihah ayat 1"],
+    ans: 0
   },
   {
-    question: "3. Bagaimana sikap yang tepat setelah mengetahui sebuah informasi di media sosial ternyata hoaks?",
-    options: [
-      "Mendiamkannya saja tanpa memberi tahu siapa pun",
-      "Menyindir pengirim hoaks secara terbuka agar malu",
-      "Menyampaikan klarifikasi secara santun (qaulan layyinan) agar suasana tetap kondusif"
+    q: "3. Setelah mengetahui kabar hoaks, sikap klarifikasi yang dianjurkan adalah...",
+    opts: [
+      "Menyindir di media sosial",
+      "Menyebarkan ulang agar orang tahu",
+      "Menyampaikan klarifikasi secara santun (qaulan layyinan)"
     ],
-    answer: 2,
-    explanation: "Klarifikasi yang disampaikan secara santun dan lembut membantu meluruskan informasi sekaligus menjaga ukhuwah."
-  },
-  {
-    question: "4. Mengapa menyebarkan tangkapan layar chat atau aib teman tanpa izin bertentangan dengan akhlak digital?",
-    options: [
-      "Karena melanggar privasi, merendahkan martabat orang lain, dan bertentangan dengan adab menjaga aib",
-      "Karena membuat kuota internet menjadi lebih cepat habis",
-      "Karena tidak boleh memakai fitur tangkapan layar di ponsel"
-    ],
-    answer: 0,
-    explanation: "Menjaga privasi dan menutup aib sesama merupakan bagian dari akhlak mulia serta etika bermedia sosial."
-  },
-  {
-    question: "5. Apa pesan utama dari video animasi 'Pikir Sebelum Klik' pada AdabNet?",
-    options: [
-      "Menghindari penggunaan media sosial sepenuhnya",
-      "Saring sebelum sharing, menjaga lisan/jari, menutup aib, dan menebarkan maslahat",
-      "Selalu mempercayai pesan berantai dari grup kelas"
-    ],
-    answer: 1,
-    explanation: "Inti pesan moralnya adalah menyaring informasi sebelum membagikan serta menghadirkan kebaikan dan maslahat di ruang digital."
+    ans: 2
   }
 ];
 
-const completedBabIds = new Set();
-let activeBabIndex = 0;
-let currentSceneIdx = 0;
-const selectedAnswers = {};
+function goToStep(stepIndex) {
+  currentStep = Math.max(0, Math.min(stepIndex, TOTAL_STEPS - 1));
 
-function navigateTo(viewName) {
-  document.querySelectorAll(".view-section").forEach((sec) => {
-    sec.classList.toggle("is-active", sec.id === `view-${viewName}`);
+  document.querySelectorAll(".wizard-step").forEach((el, idx) => {
+    el.classList.toggle("is-active", idx === currentStep);
   });
+
+  const topbar = document.getElementById("appTopbar");
+  const prevBtn = document.getElementById("btnPrevStep");
+  const nextBtn = document.getElementById("btnNextStep");
+
+  if (topbar) {
+    topbar.classList.toggle("is-hidden", currentStep < 3);
+  }
+
+  if (prevBtn) {
+    prevBtn.disabled = currentStep === 0;
+  }
+
+  if (nextBtn) {
+    nextBtn.disabled = currentStep >= TOTAL_STEPS - 1;
+  }
+
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function handleExitApp() {
-  navigateTo("home");
+function prevWizardStep() {
+  goToStep(currentStep - 1);
 }
 
-function formatClock(sec) {
-  const s = Math.max(0, Math.floor(sec || 0));
-  const m = Math.floor(s / 60);
-  const rem = s % 60;
-  return `${m}:${String(rem).padStart(2, "0")}`;
+function nextWizardStep() {
+  goToStep(currentStep + 1);
 }
 
-function updateMateriProgressUI() {
-  const el = document.getElementById("headerMateriProgress");
-  if (el) {
-    el.textContent = `${completedBabIds.size}/${BAB_MATERI.length} Bab`;
-  }
+function switchDarkTab(tabName) {
+  document.querySelectorAll(".tab-pill").forEach((btn) => {
+    btn.classList.toggle("is-active", btn.dataset.darkTab === tabName);
+  });
+  document.querySelectorAll(".dark-panel").forEach((panel) => {
+    panel.classList.toggle("is-active", panel.id === `dark-panel-${tabName}`);
+  });
 }
 
-function renderBabListAndContent() {
-  const listEl = document.getElementById("babListContainer");
-  const contentEl = document.getElementById("babContentContainer");
-  if (!listEl || !contentEl) return;
+function renderPoinPembahasan() {
+  const grid = document.getElementById("poinCardsGrid");
+  const box = document.getElementById("poinDetailBox");
+  if (!grid || !box) return;
 
-  listEl.innerHTML = BAB_MATERI.map((bab, idx) => {
-    const done = completedBabIds.has(bab.id);
-    const active = idx === activeBabIndex;
+  grid.innerHTML = POIN_PEMBAHASAN.map((item, idx) => {
+    const active = idx === selectedPoinIdx;
     return `
-      <button type="button" class="bab-nav-btn ${active ? "is-active" : ""}" onclick="selectBab(${idx})">
-        <span class="bab-nav-title">${bab.judul}</span>
-        <span class="bab-nav-status">${done ? "✓ Sudah dibaca" : "Belum dibaca"}</span>
+      <div class="poin-card ${active ? "is-selected" : ""}" onclick="selectPoin(${idx})">
+        <div class="poin-card-top">
+          <span>${item.icon}</span>
+          <span class="poin-status-badge">${active ? "Sedang Dibuka ✓" : "Klik Detail ›"}</span>
+        </div>
+        <h4>${item.title}</h4>
+        <p>${item.shortDesc}</p>
+      </div>
+    `;
+  }).join("");
+
+  const current = POIN_PEMBAHASAN[selectedPoinIdx];
+  box.innerHTML = `
+    <div class="poin-detail-head">
+      <h4>${current.icon} ${current.title}</h4>
+      <span class="uraian-tag">Uraian Mendalam</span>
+    </div>
+    <p style="margin:0;color:#e2e8f0;line-height:1.6;">${current.detailText}</p>
+  `;
+}
+
+function selectPoin(idx) {
+  selectedPoinIdx = idx;
+  renderPoinPembahasan();
+}
+
+function renderBab() {
+  const nav = document.getElementById("babNavList");
+  const card = document.getElementById("babDetailCard");
+  if (!nav || !card) return;
+
+  nav.innerHTML = DAFTAR_BAB.map((b, idx) => {
+    const done = selesaiBabSet.has(idx);
+    const active = idx === activeBabIdx;
+    return `
+      <button type="button" class="bab-pick-btn ${active ? "is-active" : ""}" onclick="selectBab(${idx})">
+        <div style="font-weight:700;font-size:0.88rem;">${b.judul}</div>
+        <div style="font-size:0.75rem;color:#94a3b8;margin-top:3px;">${done ? "✓ Selesai dibaca" : "Belum dibaca"}</div>
       </button>
     `;
   }).join("");
 
-  const current = BAB_MATERI[activeBabIndex];
-  const isDone = completedBabIds.has(current.id);
-  const poinHtml = current.poin.map((p) => `<li>${p}</li>`).join("");
+  const cur = DAFTAR_BAB[activeBabIdx];
+  const isDone = selesaiBabSet.has(activeBabIdx);
 
-  contentEl.innerHTML = `
-    <span class="section-kicker">MATERI BAB ${current.id} DARI ${BAB_MATERI.length}</span>
-    <h3>${current.judul}</h3>
-    <div class="bab-dalil-box">${current.dalil}</div>
-    <p style="color:#cbd5e1;line-height:1.65;">${current.ringkasan}</p>
-    <h4 style="margin:16px 0 6px;font-size:0.96rem;color:#5eead4;">Poin Penting Penerapan:</h4>
-    <ul class="bab-points-list">${poinHtml}</ul>
-    <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;">
-      <button type="button" class="btn-primary" onclick="markBabCompleted(${current.id})">
-        ${isDone ? "✓ Bab Ini Sudah Ditandai Selesai" : "Tandai Bab Selesai Dibaca"}
-      </button>
-      <button type="button" class="btn-secondary" onclick="navigateTo('video')">Lihat Penerapan di Video</button>
-    </div>
+  card.innerHTML = `
+    <h4 style="margin:0 0 10px;font-size:1.1rem;color:#5eead4;">${cur.judul}</h4>
+    <p style="margin:0 0 12px;padding:10px 14px;background:#071120;border-left:3px solid #2dd4bf;border-radius:8px;color:#ccfbf1;font-size:0.88rem;">${cur.dalil}</p>
+    <p style="margin:0 0 16px;color:#cbd5e1;line-height:1.6;">${cur.isi}</p>
+    <button type="button" class="dark-btn" onclick="tandaiBab(${activeBabIdx})">${isDone ? "✓ Sudah Ditandai Selesai" : "Tandai Bab Selesai"}</button>
   `;
 }
 
-function selectBab(index) {
-  activeBabIndex = index;
-  renderBabListAndContent();
+function selectBab(idx) {
+  activeBabIdx = idx;
+  renderBab();
 }
 
-function markBabCompleted(babId) {
-  completedBabIds.add(babId);
-  updateMateriProgressUI();
-  renderBabListAndContent();
+function tandaiBab(idx) {
+  selesaiBabSet.add(idx);
+  const badge = document.getElementById("topMateriProgress");
+  if (badge) badge.textContent = `${selesaiBabSet.size}/${DAFTAR_BAB.length} Bab`;
+  renderBab();
 }
 
-function syncSceneUI(index, seekVideo = false, autoPlay = false) {
-  const idx = Math.max(0, Math.min(index, SCENE_DATA.length - 1));
-  currentSceneIdx = idx;
-  const scene = SCENE_DATA[idx];
+function formatSec(s) {
+  const safe = Math.max(0, Math.floor(s || 0));
+  return `${Math.floor(safe / 60)}:${String(safe % 60).padStart(2, "0")}`;
+}
+
+function syncScene(idx, seek = false, play = false) {
+  activeSceneIdx = Math.max(0, Math.min(idx, ADEGAN_VIDEO.length - 1));
+  const scene = ADEGAN_VIDEO[activeSceneIdx];
   const video = document.getElementById("adabnetVideo");
 
-  document.querySelectorAll(".scene-card-btn").forEach((btn, i) => {
-    btn.classList.toggle("is-active", i === idx);
+  document.querySelectorAll(".scene-pick-btn").forEach((btn, i) => {
+    btn.classList.toggle("is-active", i === activeSceneIdx);
   });
 
-  const headingEl = document.getElementById("currentVideoSceneHeading");
-  const rangeEl = document.getElementById("sceneRangeTag");
-  const detailHeadingEl = document.getElementById("sceneDetailHeading");
-  const detailTextEl = document.getElementById("sceneDetailText");
-  const narrationEl = document.getElementById("sceneNarrationText");
-  const focusEl = document.getElementById("sceneFocusList");
-  const stepCounterEl = document.getElementById("sceneStepCounter");
-  const timestampBadgeEl = document.getElementById("videoTimestampBadge");
-  const btnPrev = document.getElementById("btnPrevScene");
-  const btnNext = document.getElementById("btnNextScene");
+  const heading = document.getElementById("videoSceneHeading");
+  const counter = document.getElementById("sceneCounterBadge");
+  const clock = document.getElementById("videoClockBadge");
+  const synBox = document.getElementById("sceneSynopsisBox");
+  const prevBtn = document.getElementById("btnPrevScene");
+  const nextBtn = document.getElementById("btnNextScene");
 
-  if (headingEl) headingEl.textContent = scene.heading;
-  if (rangeEl) rangeEl.textContent = `Rentang Waktu: ${scene.range}`;
-  if (detailHeadingEl) detailHeadingEl.textContent = `Detail ${scene.heading}`;
-  if (detailTextEl) detailTextEl.textContent = scene.detail;
-  if (narrationEl) narrationEl.innerHTML = `<strong>Narasi:</strong> ${scene.narration}`;
-  if (focusEl) {
-    focusEl.innerHTML = `
-      <strong>Fokus Pengamatan Adegan:</strong>
-      <ul>${scene.focus.map((item) => `<li>${item}</li>`).join("")}</ul>
+  if (heading) heading.textContent = scene.heading;
+  if (counter) counter.textContent = `Adegan ${activeSceneIdx + 1} dari ${ADEGAN_VIDEO.length}`;
+  if (clock) clock.textContent = `${scene.label} / 1:50`;
+  if (prevBtn) prevBtn.disabled = activeSceneIdx === 0;
+  if (nextBtn) nextBtn.disabled = activeSceneIdx === ADEGAN_VIDEO.length - 1;
+
+  if (synBox) {
+    synBox.innerHTML = `
+      <strong style="color:#5eead4;">${scene.heading}</strong>
+      <p style="margin:6px 0 0;color:#cbd5e1;line-height:1.55;">${scene.desc}</p>
     `;
   }
-  if (stepCounterEl) stepCounterEl.textContent = `Adegan ${idx + 1} dari ${SCENE_DATA.length}`;
-  if (timestampBadgeEl) timestampBadgeEl.textContent = `${scene.label} / 1:50`;
 
-  if (btnPrev) btnPrev.disabled = idx === 0;
-  if (btnNext) btnNext.disabled = idx === SCENE_DATA.length - 1;
-
-  if (seekVideo && video) {
-    const safeTarget =
+  if (seek && video) {
+    const target =
       Number.isFinite(video.duration) && video.duration > 0
-        ? Math.min(scene.time, Math.max(0, video.duration - 0.5))
-        : scene.time;
-    video.currentTime = safeTarget;
-    if (autoPlay) {
-      video.play().catch(() => {});
-    }
+        ? Math.min(scene.sec, Math.max(0, video.duration - 0.5))
+        : scene.sec;
+    video.currentTime = target;
+    if (play) video.play().catch(() => {});
   }
 }
 
-function initVideoSync() {
+function initVideo() {
   const video = document.getElementById("adabnetVideo");
-  const btnPrev = document.getElementById("btnPrevScene");
-  const btnNext = document.getElementById("btnNextScene");
-  const timestampBadgeEl = document.getElementById("videoTimestampBadge");
+  const prevBtn = document.getElementById("btnPrevScene");
+  const nextBtn = document.getElementById("btnNextScene");
+  const clock = document.getElementById("videoClockBadge");
 
-  document.querySelectorAll(".scene-card-btn").forEach((btn, idx) => {
+  document.querySelectorAll(".scene-pick-btn").forEach((btn, idx) => {
     btn.addEventListener("click", () => {
-      const customTime = Number(btn.dataset.time);
-      if (!Number.isNaN(customTime)) {
-        SCENE_DATA[idx].time = customTime;
-        SCENE_DATA[idx].label = formatClock(customTime);
+      const val = Number(btn.dataset.sec);
+      if (!Number.isNaN(val)) {
+        ADEGAN_VIDEO[idx].sec = val;
+        ADEGAN_VIDEO[idx].label = formatSec(val);
       }
-      syncSceneUI(idx, true, true);
+      syncScene(idx, true, true);
     });
   });
 
-  if (btnPrev) {
-    btnPrev.addEventListener("click", () => syncSceneUI(currentSceneIdx - 1, true, true));
-  }
-
-  if (btnNext) {
-    btnNext.addEventListener("click", () => syncSceneUI(currentSceneIdx + 1, true, true));
-  }
+  if (prevBtn) prevBtn.addEventListener("click", () => syncScene(activeSceneIdx - 1, true, true));
+  if (nextBtn) nextBtn.addEventListener("click", () => syncScene(activeSceneIdx + 1, true, true));
 
   if (video) {
     video.addEventListener("timeupdate", () => {
-      const cur = video.currentTime;
-      if (timestampBadgeEl) {
-        timestampBadgeEl.textContent = `${formatClock(cur)} / 1:50`;
+      if (clock) clock.textContent = `${formatSec(video.currentTime)} / 1:50`;
+      let found = 0;
+      for (let i = 0; i < ADEGAN_VIDEO.length; i++) {
+        if (video.currentTime >= ADEGAN_VIDEO[i].sec) found = i;
       }
-      let detected = 0;
-      for (let i = 0; i < SCENE_DATA.length; i++) {
-        if (cur >= SCENE_DATA[i].time) {
-          detected = i;
-        }
-      }
-      if (detected !== currentSceneIdx) {
-        syncSceneUI(detected, false, false);
-      }
+      if (found !== activeSceneIdx) syncScene(found, false, false);
     });
   }
 
-  syncSceneUI(0, false, false);
+  syncScene(0, false, false);
 }
 
 function renderQuiz() {
-  const container = document.getElementById("quizContainer");
-  if (!container) return;
+  const box = document.getElementById("quizBox");
+  if (!box) return;
 
-  container.innerHTML =
-    QUIZ_QUESTIONS.map((q, qIdx) => {
-      const optionsHtml = q.options
+  box.innerHTML =
+    SOAL_KUIS.map((item, qIdx) => {
+      const opts = item.opts
         .map((opt, oIdx) => {
-          const isSel = selectedAnswers[qIdx] === oIdx;
+          const picked = jawabanKuis[qIdx] === oIdx;
           return `
-            <button type="button" class="quiz-option-btn ${isSel ? "is-selected" : ""}" onclick="chooseQuizOption(${qIdx}, ${oIdx})">
+            <button type="button" class="bab-pick-btn ${picked ? "is-active" : ""}" style="width:100%;margin-bottom:8px;" onclick="pilihJawaban(${qIdx}, ${oIdx})">
               ${opt}
             </button>
           `;
         })
         .join("");
 
-      return `
-        <div style="margin-bottom:22px;">
-          <h4 style="margin:0 0 10px;">${q.question}</h4>
-          ${optionsHtml}
-        </div>
-      `;
+      return `<div style="margin-bottom:16px;"><div style="font-weight:700;margin-bottom:8px;">${item.q}</div>${opts}</div>`;
     }).join("") +
     `
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <button type="button" class="btn-primary" onclick="submitQuizScore()">Hitung Skor Kuis</button>
-        <button type="button" class="btn-secondary" onclick="resetQuizAnswers()">Reset Jawaban</button>
-      </div>
-      <div id="quizResultBox" style="margin-top:16px;"></div>
+      <button type="button" class="dark-btn" onclick="hitungSkor()">Hitung Skor</button>
+      <div id="hasilSkorText" style="margin-top:12px;font-weight:700;color:#5eead4;"></div>
     `;
 }
 
-function chooseQuizOption(qIdx, oIdx) {
-  selectedAnswers[qIdx] = oIdx;
+function pilihJawaban(qIdx, oIdx) {
+  jawabanKuis[qIdx] = oIdx;
   renderQuiz();
 }
 
-function resetQuizAnswers() {
-  Object.keys(selectedAnswers).forEach((k) => delete selectedAnswers[k]);
-  const headerSkor = document.getElementById("headerSkorKuis");
-  if (headerSkor) headerSkor.textContent = "Belum";
-  renderQuiz();
-}
-
-function submitQuizScore() {
+function hitungSkor() {
   let benar = 0;
-  const feedbackItems = QUIZ_QUESTIONS.map((q, idx) => {
-    const chosen = selectedAnswers[idx];
-    const isCorrect = chosen === q.answer;
-    if (isCorrect) benar++;
-    return `
-      <div class="quiz-feedback-item">
-        <strong>Soal ${idx + 1}:</strong> ${isCorrect ? "✓ Tepat" : "✕ Kurang tepat"} — ${q.explanation}
-      </div>
-    `;
-  }).join("");
-
-  const skor = Math.round((benar / QUIZ_QUESTIONS.length) * 100);
-  const headerSkor = document.getElementById("headerSkorKuis");
-  const resultBox = document.getElementById("quizResultBox");
-
-  if (headerSkor) headerSkor.textContent = `${skor}`;
-  if (resultBox) {
-    resultBox.innerHTML = `
-      <div style="font-weight:700;color:#5eead4;margin-bottom:8px;">
-        Jawaban benar: ${benar}/${QUIZ_QUESTIONS.length} • Skor Anda: ${skor}/100
-      </div>
-      ${feedbackItems}
-    `;
-  }
-}
-
-function updateReflectionStatus() {
-  const checks = Array.from(document.querySelectorAll(".ref-check"));
-  const checkedCount = checks.filter((c) => c.checked).length;
-  const statusBox = document.getElementById("reflectionStatusBox");
-  if (statusBox) {
-    statusBox.innerHTML = `Komitmen terpilih: <strong>${checkedCount}/${checks.length} poin</strong>`;
-  }
+  SOAL_KUIS.forEach((item, idx) => {
+    if (jawabanKuis[idx] === item.ans) benar++;
+  });
+  const skor = Math.round((benar / SOAL_KUIS.length) * 100);
+  const topSkor = document.getElementById("topSkorKuis");
+  const hasil = document.getElementById("hasilSkorText");
+  if (topSkor) topSkor.textContent = `${skor}`;
+  if (hasil) hasil.textContent = `Benar ${benar}/${SOAL_KUIS.length} — Skor: ${skor}`;
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  updateMateriProgressUI();
-  renderBabListAndContent();
-  initVideoSync();
+  goToStep(0);
+  renderPoinPembahasan();
+  renderBab();
+  initVideo();
   renderQuiz();
-  updateReflectionStatus();
 });
