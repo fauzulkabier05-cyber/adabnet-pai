@@ -1,0 +1,101 @@
+/* =========================================================
+   AdabNet — Custom Stylesheet (PAI Kelas XI Elemen Akhlak)
+   ========================================================= */
+
+:root {
+  --emerald-glow: rgba(16, 185, 129, 0.25);
+  --amber-glow: rgba(245, 158, 11, 0.2);
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* Tipografi Teks Arab (Al-Qur'an & Hadis) */
+.arabic-text {
+  font-family: 'Amiri', 'Traditional Arabic', serif;
+  direction: rtl;
+  line-height: 2.15;
+}
+
+/* Latar Motif Geometris Islami Halus */
+.islamic-pattern {
+  background-color: #020617;
+  background-image:
+    radial-gradient(circle at 20% 25%, rgba(16, 185, 129, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(245, 158, 11, 0.10) 0%, transparent 45%),
+    radial-gradient(rgba(16, 185, 129, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+}
+
+/* Animasi Opening Intro (Fade In & Float) */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Animasi Pop-In untuk Pergantian Menu & Soal */
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-pop {
+  animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Efek Hover Kartu Menu Utama */
+.menu-card-btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.menu-card-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--emerald-glow);
+}
+
+/* Tombol Opsi Kuis & Studi Kasus */
+.option-btn {
+  transition: all 0.2s ease;
+}
+
+.option-btn:hover:not(:disabled) {
+  transform: translateX(4px);
+}
+
+/* Kustomisasi Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #10b981;
+}
