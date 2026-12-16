@@ -41,33 +41,177 @@ const POIN_PEMBAHASAN = [
 const DAFTAR_BAB = [
   {
     judul: "Bab 1: Hakikat Akhlak Bermedia Sosial",
-    dalil: "QS. Al-Isra' [17]: 36 — \"Dan janganlah kamu mengikuti sesuatu yang tidak kamu ketahui...\"",
-    isi: "Setiap aktivitas digital berada di bawah pengawasan Allah Swt. dan memiliki konsekuensi moral maupun sosial."
+    tujuan: "Memahami makna akhlak dalam perspektif Islam dan kaitannya dengan perilaku bermedia sosial bagi pelajar SMA/MA kelas XI.",
+    dalil: "QS. Al-Isra' [17]: 36 — Pesan agar manusia tidak bertindak berdasarkan dugaan atau ketidaktahuan, karena pendengaran, penglihatan, dan hati akan dimintai pertanggungjawaban.",
+    subbab: [
+      {
+        subjudul: "A. Pengertian Akhlak dan Ruang Digital",
+        paragraf: [
+          "Dalam ajaran Islam, akhlak adalah sifat yang tertanam kuat dalam jiwa yang melahirkan perbuatan secara spontan tanpa perlu dipikirkan panjang. Akhlak terbagi menjadi akhlak mahmudah (terpuji) dan akhlak mazmumah (tercela).",
+          "Kemajuan teknologi informasi menghadirkan media sosial sebagai ruang interaksi baru. Meski tidak bertatap muka secara langsung, setiap aktivitas di ruang digital tetap merupakan perbuatan manusia yang bernilai moral dan spiritual."
+        ]
+      },
+      {
+        subjudul: "B. Muraqabah dan Tanggung Jawab Jejak Digital",
+        paragraf: [
+          "Konsep muraqabah berarti menyadari bahwa Allah Swt. senantiasa mengawasi setiap gerak-gerik hamba-Nya, termasuk saat mengetik komentar, mengunggah foto, atau menekan tombol bagikan.",
+          "Berbeda dengan ucapan lisan yang cepat berlalu, jejak digital cenderung tersimpan lama dan mudah didokumentasikan. Oleh sebab itu, kesadaran diri sebelum bertindak menjadi fondasi utama akhlak digital."
+        ]
+      },
+      {
+        subjudul: "C. Contoh Kasus & Hikmah Pembelajaran",
+        paragraf: [
+          "Contoh kasus: seorang siswa mengunggah status sindiran samar di media sosial setelah berselisih pendapat di kelas. Meski tidak menyebut nama, teman-teman satu angkatan langsung menebak maksudnya sehingga memicu ketegangan.",
+          "Hikmahnya, kedewasaan beragama di era digital tampak dari kemampuan menahan emosi, menjaga martabat diri, dan memastikan setiap unggahan membawa manfaat."
+        ]
+      }
+    ],
+    refleksiBab: "Sebelum menekan tombol kirim atau unggah, tanyakan pada diri sendiri: apakah tindakan ini diridai Allah dan bermanfaat bagi orang lain?"
   },
   {
     judul: "Bab 2: Tabayun dalam Menerima Informasi",
-    dalil: "QS. Al-Hujurat [49]: 6 — \"...jika seseorang yang fasik datang kepadamu membawa suatu berita, maka telitilah kebenarannya...\"",
-    isi: "Biasakan mengecek sumber, tanggal, dan konteks sebelum memercayai atau membagikan pesan berantai."
+    tujuan: "Menerapkan prinsip tabayun saat menghadapi berita, pesan berantai, dan konten viral di media sosial.",
+    dalil: "QS. Al-Hujurat [49]: 6 — Panduan bagi orang beriman untuk meneliti dan memverifikasi kebenaran berita agar tidak menimbulkan kerugian akibat kecerobohan.",
+    subbab: [
+      {
+        subjudul: "A. Hakikat Tabayun di Era Banjir Informasi",
+        paragraf: [
+          "Tabayun secara bahasa berarti mencari kejelasan hingga terang benderang. Dalam konteks digital, tabayun adalah proses verifikasi fakta sebelum memercayai atau menyebarkan informasi.",
+          "Di tengah derasnya arus informasi, kecepatan sering kali mengalahkan ketelitian. Sikap tergesa-gesa menyebarkan kabar yang belum jelas dapat merugikan pihak lain dan menimbulkan penyesalan."
+        ]
+      },
+      {
+        subjudul: "B. Langkah Praktis Melakukan Tabayun",
+        paragraf: [
+          "Langkah pertama adalah berhenti sejenak dan tidak langsung bereaksi emosional, terutama pada berita yang memancing amarah, takut, atau kebencian.",
+          "Langkah berikutnya adalah memeriksa sumber resmi, tanggal peristiwa, kesesuaian judul dengan isi, serta menanyakannya kepada pihak terpercaya seperti guru, orang tua, atau lembaga berwenang."
+        ]
+      },
+      {
+        subjudul: "C. Contoh Kasus & Hikmah Pembelajaran",
+        paragraf: [
+          "Contoh kasus: beredar pesan berantai di grup kelas tentang perubahan jadwal ujian atau isu pelanggaran siswa yang belum jelas asal-usulnya. Siswa yang bertabayun akan mengecek pengumuman resmi sekolah atau bertanya kepada wali kelas sebelum ikut menyebarkan.",
+          "Hikmahnya, tabayun melindungi masyarakat dari kepanikan palsu dan melatih berpikir kritis secara beradab."
+        ]
+      }
+    ],
+    refleksiBab: "Apakah kamu sudah membiasakan mengecek sumber dan fakta sebelum meneruskan pesan berantai hari ini?"
   },
   {
     judul: "Bab 3: Bahaya Hoaks, Fitnah & Ghibah Digital",
-    dalil: "Menyebarkan kabar tanpa fakta dapat merugikan sesama dan memicu konflik.",
-    isi: "Hentikan rantai hoaks dengan tidak meneruskan pesan yang belum terbukti kebenarannya."
+    tujuan: "Mengenali dampak buruk hoaks, fitnah, dan ghibah di ruang digital serta menghindari keterlibatan di dalamnya.",
+    dalil: "Ajaran Islam melarang keras menyebarkan kebohongan, tuduhan tanpa bukti, dan membicarakan keburukan orang lain yang dapat merusak kehormatan dan persaudaraan.",
+    subbab: [
+      {
+        subjudul: "A. Memahami Hoaks dan Fitnah Digital",
+        paragraf: [
+          "Hoaks adalah informasi yang tidak sesuai fakta namun dikemas seolah-olah benar, sedangkan fitnah adalah tuduhan atau kabar bohong yang mencemarkan nama baik seseorang atau kelompok.",
+          "Di media sosial, penyebaran hoaks sering dipercepat oleh fitur bagikan ulang. Seseorang yang ikut meneruskan kabar palsu tanpa memeriksa kebenarannya turut memperluas dampak buruk informasi tersebut."
+        ]
+      },
+      {
+        subjudul: "B. Ghibah dalam Obrolan Grup dan Komentar",
+        paragraf: [
+          "Ghibah tidak hanya terjadi dalam percakapan lisan, tetapi juga melalui obrolan grup chat, komentar terselubung, maupun sindiran di linimasa yang membicarakan kekurangan orang lain.",
+          "Membuka kelemahan atau kesalahan orang lain di hadapan banyak orang dapat melukai perasaan, meruntuhkan kepercayaan, dan memperkeruh suasana pertemanan."
+        ]
+      },
+      {
+        subjudul: "C. Contoh Kasus & Hikmah Pembelajaran",
+        paragraf: [
+          "Contoh kasus: sekelompok siswa membicarakan kekurangan teman sekelas di grup chat sambil bercanda. Ketika pesan tersebut bocor atau terbaca oleh yang bersangkutan, tercipta rasa sakit hati dan perpecahan di kelas.",
+          "Hikmahnya, memutus rantai hoaks dan ghibah digital merupakan bentuk perlindungan terhadap ukhuwah dan ketertiban bersama."
+        ]
+      }
+    ],
+    refleksiBab: "Jika melihat obrolan yang mulai menjurus pada ejekan atau kabar tidak pasti, bagaimana cara kamu bersikap?"
   },
   {
     judul: "Bab 4: Qaulan Layyinan & Etika Komunikasi",
-    dalil: "QS. Taha [20]: 44 — Bertutur kata dengan lemah lembut agar menyentuh kesadaran.",
-    isi: "Sampaikan klarifikasi dan tanggapan dengan bahasa yang santun dan menyejukkan."
+    tujuan: "Membiasakan komunikasi digital yang santun, lembut, dan membangun (qaulan layyinan) dalam diskusi maupun klarifikasi.",
+    dalil: "QS. Taha [20]: 44 — Tuntunan untuk menyampaikan perkataan dengan lemah lembut agar dapat menyentuh kesadaran tanpa memicu perlawanan yang tidak perlu.",
+    subbab: [
+      {
+        subjudul: "A. Makna Qaulan Layyinan dalam Interaksi Digital",
+        paragraf: [
+          "Qaulan layyinan berarti perkataan yang lembut, halus, dan penuh pertimbangan. Lembut di sini bukan berarti lemah atau membenarkan kesalahan, melainkan tegas dalam prinsip namun santun dalam penyampaian.",
+          "Tanpa intonasi suara dan ekspresi wajah, teks di media sosial mudah disalahartikan sebagai nada marah atau merendahkan. Oleh karena itu, pemilihan kata menjadi sangat menentukan."
+        ]
+      },
+      {
+        subjudul: "B. Etika Berbeda Pendapat dan Klarifikasi",
+        paragraf: [
+          "Perbedaan pandangan dalam diskusi kelas atau media sosial adalah hal yang wajar. Etika komunikasi menuntut kita fokus pada gagasan, bukan menyerang pribadi lawan bicara.",
+          "Saat meluruskan informasi keliru, gunakan bahasa yang menghargai, jelas, dan menenangkan agar orang lain lebih mudah menerima kebenaran."
+        ]
+      },
+      {
+        subjudul: "C. Contoh Kasus & Hikmah Pembelajaran",
+        paragraf: [
+          "Contoh kasus: ada teman yang salah memahami informasi tugas sekolah di grup kelas. Menjawab dengan kalimat yang sopan dan jelas jauh lebih efektif membuat suasana kelas tetap kondusif dibanding membalas dengan nada ketus.",
+          "Hikmahnya, bahasa yang santun menumbuhkan rasa saling menghargai dan mencegah konflik berkepanjangan."
+        ]
+      }
+    ],
+    refleksiBab: "Sudahkah kalimat yang kamu tulis di komentar atau pesan singkat mencerminkan sikap santun dan saling menghargai?"
   },
   {
     judul: "Bab 5: Menjaga Aib & Privasi Sesama",
-    dalil: "HR. Muslim — Menutupi aib sesama muslim mendatangkan pertolongan dan penjagaan dari Allah.",
-    isi: "Jangan menyebarkan tangkapan layar chat, foto, atau masalah pribadi orang lain tanpa izin."
+    tujuan: "Menghormati privasi data pribadi dan membiasakan menutup aib sesama di lingkungan digital.",
+    dalil: "Hadis Riwayat Muslim — Menegaskan keutamaan menutupi aib seorang muslim agar Allah juga menutupi aibnya di dunia dan akhirat.",
+    subbab: [
+      {
+        subjudul: "A. Batas Privasi dan Amanah Informasi",
+        paragraf: [
+          "Tidak semua hal yang kita ketahui atau kita lihat layak dibagikan ke ruang publik. Percakapan pribadi, foto orang lain, nomor telepon, alamat, maupun kondisi keluarga merupakan ranah privasi yang harus dihormati.",
+          "Menyebarkan informasi pribadi tanpa izin bukan hanya melanggar adab, tetapi juga dapat menimbulkan risiko keamanan dan penyalahgunaan data."
+        ]
+      },
+      {
+        subjudul: "B. Bahaya Penyalahgunaan Tangkapan Layar (Screenshot)",
+        paragraf: [
+          "Fitur tangkapan layar memudahkan siapa saja merekam percakapan atau unggahan. Jika disalahgunakan untuk mempermalukan orang lain, tindakan ini dapat merusak kepercayaan antarindividu.",
+          "Menjaga amanah percakapan adalah bagian dari kejujuran dan akhlak terpuji yang harus dijaga dalam pertemanan maupun kegiatan organisasi."
+        ]
+      },
+      {
+        subjudul: "C. Contoh Kasus & Hikmah Pembelajaran",
+        paragraf: [
+          "Contoh kasus: seseorang mengambil tangkapan layar curhatan atau kesalahan kecil temannya lalu mengirimkannya ke pihak lain. Sikap tersebut merusak rasa aman dalam berteman.",
+          "Hikmahnya, menjaga aib dan privasi orang lain membangun rasa saling percaya serta mencerminkan kemuliaan akhlak."
+        ]
+      }
+    ],
+    refleksiBab: "Apakah kamu selalu meminta izin dan menjaga kerahasiaan sebelum membagikan foto atau tangkapan layar milik orang lain?"
   },
   {
     judul: "Bab 6: Pelopor Kebaikan Digital",
-    dalil: "Sebaik-baik manusia adalah yang paling bermanfaat bagi orang lain.",
-    isi: "Gunakan ruang digital untuk menebarkan maslahat, literasi yang sehat, dan ukhuwah."
+    tujuan: "Mengembangkan peran aktif pelajar muslim sebagai penyebar konten positif, literasi sehat, dan maslahat di media sosial.",
+    dalil: "Hadis tentang kemanfaatan — Mengajak manusia untuk menjadi pribadi yang menghadirkan manfaat sebesar-besarnya bagi sesama.",
+    subbab: [
+      {
+        subjudul: "A. Dari Konsumen Pasif Menjadi Kreator Bermaslahat",
+        paragraf: [
+          "Pelajar di era digital tidak cukup hanya menghindari keburukan, tetapi juga perlu menghadirkan kebaikan. Konten edukatif, motivasi belajar, kutipan hikmah, dan informasi bermanfaat dapat menjadi nilai tambah di ruang digital.",
+          "Dengan niat ikhlas dan keteladanan, aktivitas digital dapat diarahkan menjadi sarana belajar dan saling menguatkan."
+        ]
+      },
+      {
+        subjudul: "B. Menjaga Keseimbangan Waktu dan Ibadah",
+        paragraf: [
+          "Media sosial hanyalah alat bantu, bukan tujuan utama hidup. Pengaturan waktu yang baik memastikan kewajiban ibadah, belajar, istirahat, dan interaksi keluarga tidak terabaikan.",
+          "Mengendalikan diri dari scrolling berlebihan membantu menjaga fokus, kesehatan mental, dan produktivitas harian."
+        ]
+      },
+      {
+        subjudul: "C. Contoh Kasus & Hikmah Pembelajaran",
+        paragraf: [
+          "Contoh kasus: siswa membuat ringkasan materi pelajaran, infografis adab, atau ajakan positif yang membantu teman-teman menghadapi ujian dan menjaga semangat belajar.",
+          "Hikmahnya, teknologi yang diarahkan dengan iman dan adab akan menjadi sarana kebaikan yang membawa keberkahan."
+        ]
+      }
+    ],
+    refleksiBab: "Kebaikan kecil apa yang bisa kamu bagikan atau lakukan di ruang digital minggu ini untuk memberi manfaat bagi sekitar?"
   }
 ];
 
@@ -220,11 +364,36 @@ function renderBab() {
   const cur = DAFTAR_BAB[activeBabIdx];
   const isDone = selesaiBabSet.has(activeBabIdx);
 
+  const subbabHtml = cur.subbab
+    .map(
+      (sb) => `
+        <div class="bab-subbab-block">
+          <h5>${sb.subjudul}</h5>
+          ${sb.paragraf.map((p) => `<p class="bab-paragraf-buku">${p}</p>`).join("")}
+        </div>
+      `
+    )
+    .join("");
+
   card.innerHTML = `
-    <h4 style="margin:0 0 10px;font-size:1.1rem;color:#5eead4;">${cur.judul}</h4>
-    <p style="margin:0 0 12px;padding:10px 14px;background:#071120;border-left:3px solid #2dd4bf;border-radius:8px;color:#ccfbf1;font-size:0.88rem;">${cur.dalil}</p>
-    <p style="margin:0 0 16px;color:#cbd5e1;line-height:1.6;">${cur.isi}</p>
-    <button type="button" class="dark-btn" onclick="tandaiBab(${activeBabIdx})">${isDone ? "✓ Sudah Ditandai Selesai" : "Tandai Bab Selesai"}</button>
+    <div class="bab-buku-header">
+      <span class="uraian-tag">MATERI LENGKAP • BAB ${activeBabIdx + 1} DARI ${DAFTAR_BAB.length}</span>
+      <h4 class="bab-buku-title">${cur.judul}</h4>
+      <p class="bab-tujuan-box"><strong>Tujuan Pembelajaran:</strong> ${cur.tujuan}</p>
+    </div>
+    <div class="bab-dalil-box">${cur.dalil}</div>
+    <div class="bab-isi-buku">${subbabHtml}</div>
+    <div class="bab-refleksi-box">
+      <strong>Refleksi Bab:</strong> ${cur.refleksiBab}
+    </div>
+    <div class="bab-action-bar">
+      <button type="button" class="dark-btn" onclick="tandaiBab(${activeBabIdx})">${isDone ? "✓ Sudah Ditandai Selesai" : "Tandai Bab Selesai"}</button>
+      ${
+        activeBabIdx < DAFTAR_BAB.length - 1
+          ? `<button type="button" class="dark-btn" onclick="selectBab(${activeBabIdx + 1})">Bab Berikutnya →</button>`
+          : ""
+      }
+    </div>
   `;
 }
 
