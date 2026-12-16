@@ -218,25 +218,25 @@ const DAFTAR_BAB = [
 const ADEGAN_VIDEO = [
   {
     sec: 0,
-    label: "0:00",
+    label: "Adegan 1",
     heading: "Adegan 1: Pesan Berantai Mengejutkan di Grup",
-    desc: "Ahmad menerima pesan berantai di grup WhatsApp kelas berisi kabar mengejutkan yang menyudutkan teman tanpa sumber resmi."
+    desc: "Seorang remaja bernama Ahmad menerima pesan berantai di grup WhatsApp kelas berisi kabar mengejutkan yang menyudutkan seorang teman tanpa disertai sumber resmi."
   },
   {
     sec: 25,
-    label: "0:25",
+    label: "Adegan 2",
     heading: "Adegan 2: Berhenti Sejenak & Melakukan Tabayun",
-    desc: "Teringat QS. Al-Hujurat ayat 6, Ahmad menahan jarinya, mengecek tanggal serta sumber berita, dan bertanya langsung kepada guru pembina."
+    desc: "Teringat QS. Al-Hujurat ayat 6 tentang perintah tabayun, Ahmad menahan jarinya untuk tidak meneruskan pesan tersebut. Ia mengecek tanggal, sumber berita, dan bertanya langsung kepada guru pembina."
   },
   {
     sec: 55,
-    label: "0:55",
+    label: "Adegan 3",
     heading: "Adegan 3: Klarifikasi Santun & Menjaga Ukhuwah",
-    desc: "Setelah terbukti hoaks, Ahmad menyampaikan klarifikasi dengan bahasa yang lembut dan santun (qaulan layyinan) di grup agar teman-teman tidak terprovokasi."
+    desc: "Setelah terbukti kabar tersebut adalah hoaks, Ahmad menyampaikan klarifikasi dengan bahasa yang lembut dan santun (qaulan layyinan) di grup agar teman-temannya tidak ikut terprovokasi."
   },
   {
     sec: 85,
-    label: "1:25",
+    label: "Adegan 4",
     heading: "Adegan 4: Pesan Moral — Pikir Sebelum Klik",
     desc: "Saring sebelum sharing! Jadilah pelopor kebaikan digital yang menjaga lisan dan jari, menutup aib sesama, serta menebarkan maslahat di media sosial."
   }
@@ -409,15 +409,9 @@ function tandaiBab(idx) {
   renderBab();
 }
 
-function formatSec(s) {
-  const safe = Math.max(0, Math.floor(s || 0));
-  return `${Math.floor(safe / 60)}:${String(safe % 60).padStart(2, "0")}`;
-}
-
-function syncScene(idx, seek = false, play = false) {
+function syncScene(idx, triggerFrame = false) {
   activeSceneIdx = Math.max(0, Math.min(idx, ADEGAN_VIDEO.length - 1));
   const scene = ADEGAN_VIDEO[activeSceneIdx];
-  const video = document.getElementById("adabnetVideo");
 
   document.querySelectorAll(".scene-pick-btn").forEach((btn, i) => {
     btn.classList.toggle("is-active", i === activeSceneIdx);
@@ -432,7 +426,7 @@ function syncScene(idx, seek = false, play = false) {
 
   if (heading) heading.textContent = scene.heading;
   if (counter) counter.textContent = `Adegan ${activeSceneIdx + 1} dari ${ADEGAN_VIDEO.length}`;
-  if (clock) clock.textContent = `${scene.label} / 1:50`;
+  if (clock) clock.textContent = `${scene.label} / 4`;
   if (prevBtn) prevBtn.disabled = activeSceneIdx === 0;
   if (nextBtn) nextBtn.disabled = activeSceneIdx === ADEGAN_VIDEO.length - 1;
 
@@ -443,48 +437,37 @@ function syncScene(idx, seek = false, play = false) {
     `;
   }
 
-  if (seek && video) {
-    const target =
-      Number.isFinite(video.duration) && video.duration > 0
-        ? Math.min(scene.sec, Math.max(0, video.duration - 0.5))
-        : scene.sec;
-    video.currentTime = target;
-    if (play) video.play().catch(() => {});
+  const animFrame = document.getElementById("adabnetAnimFrame");
+  if (triggerFrame && animFrame && animFrame.contentWindow) {
+    animFrame.contentWindow.postMessage(
+      { type: "ADABNET_SCENE", sceneIndex: activeSceneIdx },
+      "*"
+    );
   }
 }
 
 function initVideo() {
-  const video = document.getElementById("adabnetVideo");
   const prevBtn = document.getElementById("btnPrevScene");
   const nextBtn = document.getElementById("btnNextScene");
-  const clock = document.getElementById("videoClockBadge");
 
   document.querySelectorAll(".scene-pick-btn").forEach((btn, idx) => {
     btn.addEventListener("click", () => {
-      const val = Number(btn.dataset.sec);
-      if (!Number.isNaN(val)) {
-        ADEGAN_VIDEO[idx].sec = val;
-        ADEGAN_VIDEO[idx].label = formatSec(val);
-      }
-      syncScene(idx, true, true);
+      syncScene(idx, true);
     });
   });
 
-  if (prevBtn) prevBtn.addEventListener("click", () => syncScene(activeSceneIdx - 1, true, true));
-  if (nextBtn) nextBtn.addEventListener("click", () => syncScene(activeSceneIdx + 1, true, true));
+  if (prevBtn) prevBtn.addEventListener("click", () => syncScene(activeSceneIdx - 1, true));
+  if (nextBtn) nextBtn.addEventListener("click", () => syncScene(activeSceneIdx + 1, true));
 
-  if (video) {
-    video.addEventListener("timeupdate", () => {
-      if (clock) clock.textContent = `${formatSec(video.currentTime)} / 1:50`;
-      let found = 0;
-      for (let i = 0; i < ADEGAN_VIDEO.length; i++) {
-        if (video.currentTime >= ADEGAN_VIDEO[i].sec) found = i;
-      }
-      if (found !== activeSceneIdx) syncScene(found, false, false);
-    });
-  }
+  window.addEventListener("message", (event) => {
+    if (!event.data || event.data.type !== "ADABNET_SCENE_CHANGED") return;
+    const idx = Number(event.data.sceneIndex);
+    if (!Number.isNaN(idx) && idx >= 0 && idx < ADEGAN_VIDEO.length && idx !== activeSceneIdx) {
+      syncScene(idx, false);
+    }
+  });
 
-  syncScene(0, false, false);
+  syncScene(0, false);
 }
 
 function renderQuiz() {

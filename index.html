@@ -69,7 +69,7 @@
       </div>
     </section>
 
-    <!-- STEP 3: MENU NAVIGASI UTAMA & POIN PEMBAHASAN UTAMA (TEMA GELAP) -->
+    <!-- STEP 3: MENU NAVIGASI UTAMA & MODUL PEMBELAJARAN (TEMA GELAP) -->
     <section id="step-3" class="wizard-step dark-theme">
       <div class="dark-container">
         <div class="module-switcher">
@@ -100,20 +100,34 @@
           </div>
         </div>
 
-        <!-- SUB-PANEL C: VIDEO 4 ADEGAN -->
+        <!-- SUB-PANEL C: VIDEO / ANIMASI 4 ADEGAN -->
         <div id="dark-panel-video" class="dark-panel">
           <div class="video-top-row">
             <div>
-              <span class="poin-kicker">🎬 VIDEO PEMBELAJARAN: "PIKIR SEBELUM KLIK"</span>
+              <span class="poin-kicker">🎬 ANIMASI PEMBELAJARAN: "PIKIR SEBELUM KLIK"</span>
               <h3 id="videoSceneHeading" class="panel-heading">Adegan 1: Pesan Berantai Mengejutkan di Grup</h3>
             </div>
-            <span id="videoClockBadge" class="clock-badge">0:00 / 1:50</span>
+            <span id="videoClockBadge" class="clock-badge">Adegan 1 / 4</span>
           </div>
 
           <div class="video-box">
-            <video id="adabnetVideo" src="video-adabnet.mp4" controls preload="metadata">
-              Browser Anda tidak mendukung pemutar video HTML5.
-            </video>
+            <iframe
+              id="adabnetAnimFrame"
+              src="animasi-pikir-sebelum-klik.html"
+              title="Animasi Edukasi Pikir Sebelum Klik"
+              loading="lazy"
+              style="width:100%;height:560px;border:0;display:block;background:#050b16;"
+            ></iframe>
+          </div>
+
+          <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+            <a
+              href="animasi-pikir-sebelum-klik.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="dark-btn"
+              style="text-decoration:none;display:inline-block;"
+            >↗ Buka Layar Penuh di Tab Baru</a>
           </div>
 
           <div class="scene-nav-row">
@@ -124,23 +138,23 @@
 
           <div class="scene-grid-4">
             <button type="button" class="scene-pick-btn is-active" data-scene-idx="0" data-sec="0">
-              <span class="sec-tag">0:00</span>
-              <strong>1. Pesan Berantai Mengejutkan di Grup</strong>
+              <span class="sec-tag">Adegan 1</span>
+              <strong>Pesan Berantai Mengejutkan di Grup</strong>
               <small>Kabar menyudutkan tanpa sumber resmi</small>
             </button>
             <button type="button" class="scene-pick-btn" data-scene-idx="1" data-sec="25">
-              <span class="sec-tag">0:25</span>
-              <strong>2. Berhenti Sejenak &amp; Melakukan Tabayun</strong>
+              <span class="sec-tag">Adegan 2</span>
+              <strong>Berhenti Sejenak &amp; Melakukan Tabayun</strong>
               <small>QS. Al-Hujurat: 6, cek sumber &amp; tanya guru</small>
             </button>
             <button type="button" class="scene-pick-btn" data-scene-idx="2" data-sec="55">
-              <span class="sec-tag">0:55</span>
-              <strong>3. Klarifikasi Santun &amp; Menjaga Ukhuwah</strong>
+              <span class="sec-tag">Adegan 3</span>
+              <strong>Klarifikasi Santun &amp; Menjaga Ukhuwah</strong>
               <small>Qaulan layyinan &amp; meredam provokasi</small>
             </button>
             <button type="button" class="scene-pick-btn" data-scene-idx="3" data-sec="85">
-              <span class="sec-tag">1:25</span>
-              <strong>4. Pesan Moral — Pikir Sebelum Klik</strong>
+              <span class="sec-tag">Adegan 4</span>
+              <strong>Pesan Moral — Pikir Sebelum Klik</strong>
               <small>Saring sebelum sharing &amp; tebar maslahat</small>
             </button>
           </div>
