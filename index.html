@@ -8,9 +8,9 @@
 </head>
 <body class="adabnet-body">
 
-  <!-- TOPBAR SAAT MASUK KE MODE BELAJAR (TEMA GELAP) -->
+  <!-- TOPBAR STICKY (TAMPIL DI MENU UTAMA & SUB-HALAMAN) -->
   <header id="appTopbar" class="topbar is-hidden">
-    <div class="topbar-left" onclick="goToStep(2)">
+    <div class="topbar-left" onclick="openView('menu')">
       <img src="logo-adabnet.jpg" alt="Logo AdabNet" class="topbar-logo" onerror="this.style.display='none'" />
       <div>
         <div class="topbar-title">AdabNet</div>
@@ -21,223 +21,359 @@
     <div class="topbar-right">
       <span class="pill">Materi: <strong id="topMateriProgress">0/6 Bab</strong></span>
       <span class="pill">Skor Kuis: <strong id="topSkorKuis">Belum</strong></span>
-      <button type="button" class="pill-btn" onclick="goToStep(2)">🏠 Menu Utama</button>
-      <button type="button" class="pill-btn pill-exit" onclick="goToStep(0)">✕ Keluar</button>
+      <button type="button" class="pill-btn" onclick="openView('menu')">🏠 Menu Utama</button>
+      <button type="button" class="pill-btn pill-exit" onclick="openExitModal()">✕ Keluar</button>
     </div>
   </header>
 
-  <!-- AREA UTAMA WIZARD / SLIDE -->
-  <main id="wizardViewport" class="wizard-viewport">
+  <!-- VIEWPORT UTAMA -->
+  <main class="app-viewport">
 
-    <!-- STEP 0: IDENTITAS KAMPUS & FAKULTAS (LIGHT GRID) -->
-    <section id="step-0" class="wizard-step light-theme is-active">
-      <div class="center-stack">
+    <!-- VIEW 0: SPLASH SCREEN (LIGHT THEME) -->
+    <section id="view-splash" class="app-view light-theme is-active">
+      <div class="splash-center">
         <div class="campus-pair">
           <div class="campus-logo-box">
             <img src="logo-uin.jpg" alt="Logo UIN SMH Banten" onerror="this.style.display='none'" />
           </div>
-          <div class="fakultas-dashed-box">
-            Fakultas<br />Tarbiyah<br />dan Ilmu<br />Keguruan
+          <div class="campus-logo-box">
+            <img src="logo-adabnet.jpg" alt="Logo AdabNet" onerror="this.style.display='none'" />
           </div>
         </div>
         <h1 class="campus-title">Universitas Islam Negeri Sultan Maulana Hasanuddin Banten</h1>
         <p class="campus-sub">Fakultas Tarbiyah dan Ilmu Keguruan</p>
+        <p class="campus-tagline">AdabNet — Etika Digital Islami • Media Pembelajaran PAI Kelas XI</p>
+      </div>
+      <div class="splash-footer">
+        <button type="button" class="btn-lanjut-teal" onclick="openView('menu')">Lanjut ▶</button>
       </div>
     </section>
 
-    <!-- STEP 1: IDENTITAS PROGRAM -->
-    <section id="step-1" class="wizard-step light-theme">
-      <div class="center-stack">
-        <h2 class="program-heading">Identitas Program</h2>
-        <div class="program-card">
-          <p><strong>Mata Pelajaran:</strong> Pendidikan Agama Islam (Elemen Akhlak)</p>
-          <p><strong>Kelas / Semester:</strong> XI / 1 (Gasal)</p>
-          <p><strong>Materi:</strong> Etika Digital dalam Islam</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- STEP 2: SPLASH ADABNET & TOMBOL MULAI -->
-    <section id="step-2" class="wizard-step light-theme">
-      <div class="center-stack">
-        <div class="basmalah-arabic">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</div>
-        <div class="emoji-row-top">🧕🏻 📱 🧑🏻‍💻</div>
-        <div class="emoji-row-mid">👍🏻 💬 🔁</div>
-        <h1 class="adabnet-red-title">AdabNet</h1>
-        <p class="adabnet-tagline">Adab dan Etika Digital Islami</p>
-        <button type="button" class="btn-mulai-orange" onclick="goToStep(3)">Mulai</button>
-      </div>
-    </section>
-
-    <!-- STEP 3: MENU NAVIGASI UTAMA & MODUL PEMBELAJARAN (TEMA GELAP) -->
-    <section id="step-3" class="wizard-step dark-theme">
+    <!-- VIEW 1: MENU UTAMA ADABNET (GRID 3x3) -->
+    <section id="view-menu" class="app-view dark-theme">
       <div class="dark-container">
-        <div class="module-switcher">
-          <button type="button" class="tab-pill is-active" data-dark-tab="poin" onclick="switchDarkTab('poin')">📌 Poin Pembahasan</button>
-          <button type="button" class="tab-pill" data-dark-tab="bab" onclick="switchDarkTab('bab')">📖 6 Bab Materi</button>
-          <button type="button" class="tab-pill" data-dark-tab="video" onclick="switchDarkTab('video')">🎬 Video 4 Adegan</button>
-          <button type="button" class="tab-pill" data-dark-tab="kuis" onclick="switchDarkTab('kuis')">✍️ Kuis</button>
-          <button type="button" class="tab-pill" data-dark-tab="profil" onclick="switchDarkTab('profil')">👥 Profil &amp; Pustaka</button>
-        </div>
-
-        <!-- SUB-PANEL A: POIN PEMBAHASAN UTAMA + URAIAN MENDALAM -->
-        <div id="dark-panel-poin" class="dark-panel is-active">
-          <div class="poin-header-row">
-            <span class="poin-kicker">📌 POIN PEMBAHASAN UTAMA</span>
-            <span class="poin-hint">👆 Klik salah satu kartu untuk membaca penjelasan mendalam &amp; contoh</span>
+        <div class="menu-hero-card">
+          <div>
+            <span class="kicker">NAVIGASI UTAMA PEMBELAJARAN</span>
+            <h2 class="hero-title">Menu Utama AdabNet</h2>
+            <p class="hero-sub">Silakan pilih menu pembelajaran di bawah ini secara berurutan mulai dari Petunjuk, Poin Pembahasan, Materi (6 Bab), Studi Kasus, Kuis Evaluasi, Video Pembelajaran, hingga Rangkuman.</p>
           </div>
-
-          <div id="poinCardsGrid" class="poin-cards-grid"></div>
-          <div id="poinDetailBox" class="poin-detail-box"></div>
+          <button type="button" class="btn-start-teal" onclick="openView('materi'); selectBab(0);">Mulai Belajar Bab 1 →</button>
         </div>
 
-        <!-- SUB-PANEL B: 6 BAB MATERI -->
-        <div id="dark-panel-bab" class="dark-panel">
-          <h3 class="panel-heading">Materi Pembelajaran (6 Bab)</h3>
-          <div class="bab-grid">
-            <aside id="babNavList" class="bab-nav-list"></aside>
-            <article id="babDetailCard" class="bab-detail-card"></article>
-          </div>
-        </div>
-
-        <!-- SUB-PANEL C: VIDEO / ANIMASI 4 ADEGAN -->
-        <div id="dark-panel-video" class="dark-panel">
-          <div class="video-top-row">
-            <div>
-              <span class="poin-kicker">🎬 ANIMASI PEMBELAJARAN: "PIKIR SEBELUM KLIK"</span>
-              <h3 id="videoSceneHeading" class="panel-heading">Adegan 1: Pesan Berantai Mengejutkan di Grup</h3>
+        <div class="menu-grid-9">
+          <button type="button" class="menu-card" onclick="openView('petunjuk')">
+            <div class="menu-card-top">
+              <span class="menu-icon">📘</span>
+              <span class="menu-badge">Menu 01</span>
             </div>
+            <h3>1. Petunjuk Penggunaan</h3>
+            <p>Panduan navigasi tombol, alur belajar mandiri, serta ketentuan ketuntasan kuis.</p>
+          </button>
+
+          <button type="button" class="menu-card" onclick="openView('poin')">
+            <div class="menu-card-top">
+              <span class="menu-icon">🎯</span>
+              <span class="menu-badge">Menu 02</span>
+            </div>
+            <h3>2. Poin Pembahasan</h3>
+            <p>Capaian dan 4 poin pembahasan utama adab dan etika digital dalam Islam.</p>
+          </button>
+
+          <button type="button" class="menu-card" onclick="openView('materi')">
+            <div class="menu-card-top">
+              <span class="menu-icon">📖</span>
+              <span class="menu-badge badge-teal">6 Bab Inti</span>
+            </div>
+            <h3>3. Materi Pembelajaran</h3>
+            <p>Buku teks lengkap 6 bab: Akhlak Digital, Tabayun, Hoaks, Qaulan Layyinan, Privasi, dan Pelopor Kebaikan.</p>
+          </button>
+
+          <button type="button" class="menu-card" onclick="openView('kasus')">
+            <div class="menu-card-top">
+              <span class="menu-icon">💬</span>
+              <span class="menu-badge">Menu 04</span>
+            </div>
+            <h3>4. Studi Kasus Interaktif</h3>
+            <p>Skenario nyata media sosial dan grup WhatsApp untuk melatih sikap tabayun.</p>
+          </button>
+
+          <button type="button" class="menu-card" onclick="openView('kuis')">
+            <div class="menu-card-top">
+              <span class="menu-icon">✍️</span>
+              <span class="menu-badge badge-amber">KKM ≥ 70</span>
+            </div>
+            <h3>5. Kuis Evaluasi</h3>
+            <p>Soal pilihan ganda interaktif dilengkapi skor otomatis dan umpan balik.</p>
+          </button>
+
+          <button type="button" class="menu-card" onclick="openView('video')">
+            <div class="menu-card-top">
+              <span class="menu-icon">🎬</span>
+              <span class="menu-badge">Menu 06</span>
+            </div>
+            <h3>6. Video Pembelajaran</h3>
+            <p>Animasi edukasi "Pikir Sebelum Klik" 4 adegan tentang praktik tabayun.</p>
+          </button>
+
+          <button type="button" class="menu-card" onclick="openView('rangkuman')">
+            <div class="menu-card-top">
+              <span class="menu-icon">📝</span>
+              <span class="menu-badge">Menu 07</span>
+            </div>
+            <h3>7. Rangkuman Materi</h3>
+            <p>Intisari hukum etika digital, dalil naqli, dan prinsip Saring Sebelum Sharing.</p>
+          </button>
+
+          <button type="button" class="menu-card" onclick="openView('profil')">
+            <div class="menu-card-top">
+              <span class="menu-icon">👥</span>
+              <span class="menu-badge">Menu 08</span>
+            </div>
+            <h3>8. Profil Pengembang</h3>
+            <p>Informasi identitas media pembelajaran, Kelompok 3, dan daftar pustaka rujukan.</p>
+          </button>
+
+          <button type="button" class="menu-card menu-card-exit" onclick="openExitModal()">
+            <div class="menu-card-top">
+              <span class="menu-icon">🚪</span>
+              <span class="menu-badge badge-rose">Menu 09</span>
+            </div>
+            <h3>9. Keluar</h3>
+            <p>Mengakhiri sesi belajar dan kembali ke halaman awal AdabNet.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: PETUNJUK PENGGUNAAN -->
+    <section id="view-petunjuk" class="app-view dark-theme">
+      <div class="dark-container">
+        <div class="subpage-header">
+          <div>
+            <span class="kicker">PANDUAN BELAJAR</span>
+            <h2 class="subpage-title">Petunjuk Penggunaan</h2>
+          </div>
+          <button type="button" class="dark-btn" onclick="openView('menu')">← Menu Utama</button>
+        </div>
+        <div class="dark-subcard">
+          <ul class="dark-list">
+            <li>Mulai dari <strong>Menu Utama</strong> dan pilih modul secara berurutan dari Petunjuk hingga Rangkuman.</li>
+            <li>Pada <strong>Materi Pembelajaran (6 Bab)</strong>, gunakan tab horizontal di atas atau tombol navigasi di bagian bawah untuk berpindah antarbab.</li>
+            <li>Klik tombol <strong>Tandai Bab Selesai</strong> di akhir setiap bab agar progres di topbar otomatis bertambah.</li>
+            <li>Buka menu <strong>Video Pembelajaran</strong> untuk menyimak animasi edukasi <em>Pikir Sebelum Klik</em> 4 adegan.</li>
+            <li>Kerjakan <strong>Kuis Evaluasi</strong> untuk mengukur pemahaman dan melihat skor otomatis di topbar.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: POIN PEMBAHASAN UTAMA -->
+    <section id="view-poin" class="app-view dark-theme">
+      <div class="dark-container">
+        <div class="subpage-header">
+          <div>
+            <span class="kicker">POIN PEMBAHASAN UTAMA</span>
+            <h2 class="subpage-title">Adab &amp; Etika Digital Islami</h2>
+          </div>
+          <button type="button" class="dark-btn" onclick="openView('menu')">← Menu Utama</button>
+        </div>
+        <p class="poin-hint" style="margin:0 0 12px;">👆 Klik salah satu kartu untuk membaca penjelasan mendalam &amp; contoh</p>
+        <div id="poinCardsGrid" class="poin-cards-grid"></div>
+        <div id="poinDetailBox" class="poin-detail-box"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: MATERI PEMBELAJARAN (6 BAB, TAB HORIZONTAL + FOOTER PREV/NEXT) -->
+    <section id="view-materi" class="app-view dark-theme">
+      <div class="dark-container">
+        <div class="subpage-header">
+          <div>
+            <span class="kicker">BUKU TEKS INTERAKTIF</span>
+            <h2 class="subpage-title">Materi: Adab &amp; Etika Digital Islami</h2>
+          </div>
+          <button type="button" class="dark-btn" onclick="openView('menu')">← Menu Utama</button>
+        </div>
+
+        <nav id="babTabsRow" class="bab-tabs-row"></nav>
+        <article id="babDetailCard" class="bab-detail-card"></article>
+
+        <div class="bab-footer-nav">
+          <button type="button" id="btnPrevBab" class="dark-btn" onclick="prevBab()">← Halaman Bab Sebelumnya</button>
+          <button type="button" id="btnNextBab" class="btn-start-teal" onclick="nextBab()">Lanjut ke Bab Berikutnya →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: STUDI KASUS INTERAKTIF -->
+    <section id="view-kasus" class="app-view dark-theme">
+      <div class="dark-container">
+        <div class="subpage-header">
+          <div>
+            <span class="kicker">ANALISIS KASUS</span>
+            <h2 class="subpage-title">Studi Kasus Interaktif</h2>
+          </div>
+          <button type="button" class="dark-btn" onclick="openView('menu')">← Menu Utama</button>
+        </div>
+        <div class="dark-subcard">
+          <h3 style="margin:0 0 8px;color:#5eead4;">Skenario 1: Pesan Berantai Mengejutkan di Grup WhatsApp</h3>
+          <p style="margin:0 0 14px;color:#cbd5e1;line-height:1.6;">Di grup WhatsApp kelas, seorang teman meneruskan pesan berantai bertuliskan "Diteruskan berkali-kali" yang menyudutkan teman sekelas tanpa disertai sumber resmi. Apa tindakan terbaikmu?</p>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <button type="button" class="bab-pick-btn" onclick="jawabKasus(0)">A. Langsung meneruskan pesan tersebut ke grup lain agar teman-teman cepat tahu.</button>
+            <button type="button" class="bab-pick-btn" onclick="jawabKasus(1)">B. Menahan diri tidak membagikannya, lalu melakukan tabayun dan mengonfirmasi kebenarannya kepada guru.</button>
+            <button type="button" class="bab-pick-btn" onclick="jawabKasus(2)">C. Mengomentari pesan tersebut dengan kata-kata kasar di grup karena merasa kesal.</button>
+          </div>
+          <div id="kasusFeedback" style="margin-top:14px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 6: KUIS EVALUASI -->
+    <section id="view-kuis" class="app-view dark-theme">
+      <div class="dark-container">
+        <div class="subpage-header">
+          <div>
+            <span class="kicker">EVALUASI HASIL BELAJAR</span>
+            <h2 class="subpage-title">Kuis Evaluasi AdabNet</h2>
+          </div>
+          <button type="button" class="dark-btn" onclick="openView('menu')">← Menu Utama</button>
+        </div>
+        <div id="quizBox" class="dark-subcard"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 7: VIDEO PEMBELAJARAN (EMBED ANIMASI SVG TETAP SAMA) -->
+    <section id="view-video" class="app-view dark-theme">
+      <div class="dark-container">
+        <div class="subpage-header">
+          <div>
+            <span class="kicker">🎬 ANIMASI PEMBELAJARAN: "PIKIR SEBELUM KLIK"</span>
+            <h2 id="videoSceneHeading" class="subpage-title">Adegan 1: Pesan Berantai Mengejutkan di Grup</h2>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
             <span id="videoClockBadge" class="clock-badge">Adegan 1 / 4</span>
+            <button type="button" class="dark-btn" onclick="openView('menu')">← Menu Utama</button>
           </div>
-
-          <div class="video-box">
-            <iframe
-              id="adabnetAnimFrame"
-              src="animasi-pikir-sebelum-klik.html"
-              title="Animasi Edukasi Pikir Sebelum Klik"
-              loading="lazy"
-              style="width:100%;height:560px;border:0;display:block;background:#050b16;"
-            ></iframe>
-          </div>
-
-          <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
-            <a
-              href="animasi-pikir-sebelum-klik.html"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="dark-btn"
-              style="text-decoration:none;display:inline-block;"
-            >↗ Buka Layar Penuh di Tab Baru</a>
-          </div>
-
-          <div class="scene-nav-row">
-            <button type="button" id="btnPrevScene" class="dark-btn">← Adegan Sebelumnya</button>
-            <span id="sceneCounterBadge" class="scene-counter">Adegan 1 dari 4</span>
-            <button type="button" id="btnNextScene" class="dark-btn">Adegan Berikutnya →</button>
-          </div>
-
-          <div class="scene-grid-4">
-            <button type="button" class="scene-pick-btn is-active" data-scene-idx="0" data-sec="0">
-              <span class="sec-tag">Adegan 1</span>
-              <strong>Pesan Berantai Mengejutkan di Grup</strong>
-              <small>Kabar menyudutkan tanpa sumber resmi</small>
-            </button>
-            <button type="button" class="scene-pick-btn" data-scene-idx="1" data-sec="25">
-              <span class="sec-tag">Adegan 2</span>
-              <strong>Berhenti Sejenak &amp; Melakukan Tabayun</strong>
-              <small>QS. Al-Hujurat: 6, cek sumber &amp; tanya guru</small>
-            </button>
-            <button type="button" class="scene-pick-btn" data-scene-idx="2" data-sec="55">
-              <span class="sec-tag">Adegan 3</span>
-              <strong>Klarifikasi Santun &amp; Menjaga Ukhuwah</strong>
-              <small>Qaulan layyinan &amp; meredam provokasi</small>
-            </button>
-            <button type="button" class="scene-pick-btn" data-scene-idx="3" data-sec="85">
-              <span class="sec-tag">Adegan 4</span>
-              <strong>Pesan Moral — Pikir Sebelum Klik</strong>
-              <small>Saring sebelum sharing &amp; tebar maslahat</small>
-            </button>
-          </div>
-
-          <div id="sceneSynopsisBox" class="scene-synopsis-box"></div>
         </div>
 
-        <!-- SUB-PANEL D: KUIS -->
-        <div id="dark-panel-kuis" class="dark-panel">
-          <h3 class="panel-heading">Kuis Akhlak &amp; Etika Digital</h3>
-          <div id="quizBox"></div>
+        <div class="video-box">
+          <iframe
+            id="adabnetAnimFrame"
+            src="animasi-pikir-sebelum-klik.html"
+            title="Animasi Edukasi Pikir Sebelum Klik"
+            loading="lazy"
+            style="width:100%;height:560px;border:0;display:block;background:#050b16;"
+          ></iframe>
         </div>
 
-        <!-- SUB-PANEL E: PROFIL & DAFTAR PUSTAKA (KELOMPOK 3) -->
-        <div id="dark-panel-profil" class="dark-panel">
-          <h3 class="panel-heading">Profil &amp; Daftar Pustaka</h3>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+          <a
+            href="animasi-pikir-sebelum-klik.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="dark-btn"
+            style="text-decoration:none;display:inline-block;"
+          >↗ Buka Layar Penuh di Tab Baru</a>
+        </div>
 
-          <div class="profil-two-col">
-            <div class="dark-subcard">
-              <div class="subcard-title">IDENTITAS MEDIA PEMBELAJARAN</div>
-              <p><strong>Nama Aplikasi:</strong> AdabNet (Media Interaktif PAI)</p>
-              <p><strong>Mata Pelajaran:</strong> Pendidikan Agama Islam &amp; Budi Pekerti</p>
-              <p><strong>Jenjang / Fase:</strong> SMA/MA Kelas XI (Fase F)</p>
-              <p><strong>Elemen:</strong> Akhlak (Etika Digital &amp; Bermedia Sosial)</p>
-            </div>
+        <div class="scene-nav-row">
+          <button type="button" id="btnPrevScene" class="dark-btn">← Adegan Sebelumnya</button>
+          <span id="sceneCounterBadge" class="scene-counter">Adegan 1 dari 4</span>
+          <button type="button" id="btnNextScene" class="dark-btn">Adegan Berikutnya →</button>
+        </div>
 
-            <div class="dark-subcard">
-              <div class="subcard-title">DAFTAR RUJUKAN UTAMA</div>
-              <ul class="dark-list">
-                <li>Al-Qur'an dan Terjemahnya, Kementerian Agama RI.</li>
-                <li>Buku Siswa &amp; Buku Guru PAI Kelas XI, Kemendikbudristek.</li>
-                <li>Fatwa MUI No. 24 Tahun 2017 tentang Hukum dan Pedoman Bermuamalah melalui Media Sosial.</li>
-                <li>UU RI No. 11 Tahun 2008 &amp; Perubahannya tentang Informasi dan Transaksi Elektronik (UU ITE).</li>
-              </ul>
-            </div>
+        <div class="scene-grid-4">
+          <button type="button" class="scene-pick-btn is-active" data-scene-idx="0">
+            <span class="sec-tag">Adegan 1</span>
+            <strong>Pesan Berantai Mengejutkan di Grup</strong>
+            <small>Kabar menyudutkan tanpa sumber resmi</small>
+          </button>
+          <button type="button" class="scene-pick-btn" data-scene-idx="1">
+            <span class="sec-tag">Adegan 2</span>
+            <strong>Berhenti Sejenak &amp; Melakukan Tabayun</strong>
+            <small>QS. Al-Hujurat: 6, cek sumber &amp; tanya guru</small>
+          </button>
+          <button type="button" class="scene-pick-btn" data-scene-idx="2">
+            <span class="sec-tag">Adegan 3</span>
+            <strong>Klarifikasi Santun &amp; Menjaga Ukhuwah</strong>
+            <small>Qaulan layyinan &amp; meredam provokasi</small>
+          </button>
+          <button type="button" class="scene-pick-btn" data-scene-idx="3">
+            <span class="sec-tag">Adegan 4</span>
+            <strong>Pesan Moral — Pikir Sebelum Klik</strong>
+            <small>Saring sebelum sharing &amp; tebar maslahat</small>
+          </button>
+        </div>
+
+        <div id="sceneSynopsisBox" class="scene-synopsis-box"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 8: RANGKUMAN MATERI -->
+    <section id="view-rangkuman" class="app-view dark-theme">
+      <div class="dark-container">
+        <div class="subpage-header">
+          <div>
+            <span class="kicker">INTISARI PEMBELAJARAN</span>
+            <h2 class="subpage-title">Rangkuman Materi AdabNet</h2>
+          </div>
+          <button type="button" class="dark-btn" onclick="openView('menu')">← Menu Utama</button>
+        </div>
+
+        <div class="summary-stack">
+          <div class="summary-card"><strong>1. Hakikat Etika Digital:</strong> Bermedia sosial merupakan bagian dari muamalah yang terikat syariat Islam. Setiap ketikan memiliki hukum yang sama dengan ucapan lisan (QS. Al-Isra': 36).</div>
+          <div class="summary-card"><strong>2. Kewajiban Tabayun:</strong> Setiap informasi yang diterima wajib diteliti kebenaran sumber dan isinya (QS. Al-Hujurat: 6) agar tidak terjerumus dalam hoaks dan fitnah.</div>
+          <div class="summary-card"><strong>3. Penyakit Sosial Digital:</strong> Hoaks, ghibah, namimah, perundungan siber, dan ujaran kebencian wajib dijauhi karena merusak kehormatan serta ukhuwah.</div>
+          <div class="summary-card"><strong>4. Prinsip Saring Sebelum Sharing:</strong> Pastikan setiap konten memenuhi kriteria Benar, Bermanfaat, Baik bahasanya (qaulan layyinan), dan Pantas.</div>
+        </div>
+
+        <div class="bab-footer-nav">
+          <button type="button" class="dark-btn" onclick="openView('profil')">Lihat Profil Pengembang →</button>
+          <button type="button" class="btn-start-teal" onclick="openExitModal()">Selesai Belajar (Keluar) →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 9: PROFIL & DAFTAR PUSTAKA -->
+    <section id="view-profil" class="app-view dark-theme">
+      <div class="dark-container">
+        <div class="subpage-header">
+          <div>
+            <span class="kicker">IDENTITAS MEDIA</span>
+            <h2 class="subpage-title">Profil &amp; Daftar Pustaka</h2>
+          </div>
+          <button type="button" class="dark-btn" onclick="openView('menu')">← Kembali</button>
+        </div>
+
+        <div class="profil-two-col">
+          <div class="dark-subcard">
+            <div class="subcard-title">IDENTITAS MEDIA PEMBELAJARAN</div>
+            <p><strong>Nama Aplikasi:</strong> AdabNet (Media Interaktif PAI)</p>
+            <p><strong>Mata Pelajaran:</strong> Pendidikan Agama Islam &amp; Budi Pekerti</p>
+            <p><strong>Jenjang / Fase:</strong> SMA/MA Kelas XI (Fase F)</p>
+            <p><strong>Elemen:</strong> Akhlak (Etika Digital &amp; Bermedia Sosial)</p>
           </div>
 
-          <div class="dark-subcard" style="margin-top:16px;">
-            <div class="subcard-title">TIM PENGEMBANG (KELOMPOK 3) • UIN SULTAN MAULANA HASANUDDIN BANTEN</div>
-            <div class="kelompok-grid">
-              <div class="anggota-box">
-                <span class="no-badge">1</span>
-                <div>
-                  <strong>Novita Raihan Faradisa</strong>
-                  <small>NIM. 231210073</small>
-                </div>
-              </div>
-              <div class="anggota-box">
-                <span class="no-badge">2</span>
-                <div>
-                  <strong>Futuhatul Fazriyah</strong>
-                  <small>NIM. 231210075</small>
-                </div>
-              </div>
-              <div class="anggota-box">
-                <span class="no-badge">3</span>
-                <div>
-                  <strong>Muhamad Maulana Iqbal</strong>
-                  <small>NIM. 231210085</small>
-                </div>
-              </div>
-              <div class="anggota-box">
-                <span class="no-badge">4</span>
-                <div>
-                  <strong>Fauzul Kabier</strong>
-                  <small>NIM. 231210100</small>
-                </div>
-              </div>
-              <div class="anggota-box">
-                <span class="no-badge">5</span>
-                <div>
-                  <strong>Aini Mailani</strong>
-                  <small>NIM. 231210102</small>
-                </div>
-              </div>
-              <div class="anggota-box">
-                <span class="no-badge">6</span>
-                <div>
-                  <strong>Dhea Zahra Malika</strong>
-                  <small>NIM. 231210103</small>
-                </div>
-              </div>
-            </div>
+          <div class="dark-subcard">
+            <div class="subcard-title">DAFTAR RUJUKAN UTAMA</div>
+            <ul class="dark-list">
+              <li>Al-Qur'an dan Terjemahnya, Kementerian Agama RI.</li>
+              <li>Buku Siswa &amp; Buku Guru PAI Kelas XI, Kemendikbudristek.</li>
+              <li>Fatwa MUI No. 24 Tahun 2017 tentang Hukum dan Pedoman Bermuamalah melalui Media Sosial.</li>
+              <li>UU RI No. 11 Tahun 2008 &amp; Perubahannya tentang Informasi dan Transaksi Elektronik (UU ITE).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="dark-subcard" style="margin-top:16px;">
+          <div class="subcard-title">TIM PENGEMBANG (KELOMPOK 3) • UIN SULTAN MAULANA HASANUDDIN BANTEN</div>
+          <div class="kelompok-grid">
+            <div class="anggota-box"><span class="no-badge">1</span><div><strong>Novita Raihan Faradisa</strong><br /><small>NIM. 231210073</small></div></div>
+            <div class="anggota-box"><span class="no-badge">2</span><div><strong>Futuhatul Fazriyah</strong><br /><small>NIM. 231210075</small></div></div>
+            <div class="anggota-box"><span class="no-badge">3</span><div><strong>Muhamad Maulana Iqbal</strong><br /><small>NIM. 231210085</small></div></div>
+            <div class="anggota-box"><span class="no-badge">4</span><div><strong>Fauzul Kabier</strong><br /><small>NIM. 231210100</small></div></div>
+            <div class="anggota-box"><span class="no-badge">5</span><div><strong>Aini Mailani</strong><br /><small>NIM. 231210102</small></div></div>
+            <div class="anggota-box"><span class="no-badge">6</span><div><strong>Dhea Zahra Malika</strong><br /><small>NIM. 231210103</small></div></div>
           </div>
         </div>
       </div>
@@ -245,11 +381,18 @@
 
   </main>
 
-  <!-- FOOTER NAVIGASI BAWAH (◀ Sebelumnya & Lanjut ▶) -->
-  <footer id="wizardFooter" class="wizard-footer">
-    <button type="button" id="btnPrevStep" class="btn-nav-prev" onclick="prevWizardStep()">◀ Sebelumnya</button>
-    <button type="button" id="btnNextStep" class="btn-nav-next" onclick="nextWizardStep()">Lanjut ▶</button>
-  </footer>
+  <!-- MODAL KONFIRMASI KELUAR -->
+  <div id="exitModal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="exitModalTitle">
+    <div class="modal-card">
+      <div class="modal-icon">🚪</div>
+      <h3 id="exitModalTitle">Yakin Ingin Mengakhiri Sesi Belajar?</h3>
+      <p>Kamu akan kembali ke halaman awal AdabNet.</p>
+      <div class="modal-actions">
+        <button type="button" class="dark-btn" onclick="closeExitModal()">Batal</button>
+        <button type="button" class="btn-exit-confirm" onclick="confirmExit()">Ya, Keluar</button>
+      </div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>

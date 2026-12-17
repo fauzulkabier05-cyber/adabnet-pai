@@ -1,6 +1,4 @@
 // FILE: script.js
-const TOTAL_STEPS = 4;
-let currentStep = 0;
 let selectedPoinIdx = 0;
 let activeBabIdx = 0;
 let activeSceneIdx = 0;
@@ -40,6 +38,7 @@ const POIN_PEMBAHASAN = [
 
 const DAFTAR_BAB = [
   {
+    shortTitle: "Akhlak Digital",
     judul: "Bab 1: Hakikat Akhlak Bermedia Sosial",
     tujuan: "Memahami makna akhlak dalam perspektif Islam dan kaitannya dengan perilaku bermedia sosial bagi pelajar SMA/MA kelas XI.",
     dalil: "QS. Al-Isra' [17]: 36 — Pesan agar manusia tidak bertindak berdasarkan dugaan atau ketidaktahuan, karena pendengaran, penglihatan, dan hati akan dimintai pertanggungjawaban.",
@@ -69,6 +68,7 @@ const DAFTAR_BAB = [
     refleksiBab: "Sebelum menekan tombol kirim atau unggah, tanyakan pada diri sendiri: apakah tindakan ini diridai Allah dan bermanfaat bagi orang lain?"
   },
   {
+    shortTitle: "Tabayun",
     judul: "Bab 2: Tabayun dalam Menerima Informasi",
     tujuan: "Menerapkan prinsip tabayun saat menghadapi berita, pesan berantai, dan konten viral di media sosial.",
     dalil: "QS. Al-Hujurat [49]: 6 — Panduan bagi orang beriman untuk meneliti dan memverifikasi kebenaran berita agar tidak menimbulkan kerugian akibat kecerobohan.",
@@ -98,6 +98,7 @@ const DAFTAR_BAB = [
     refleksiBab: "Apakah kamu sudah membiasakan mengecek sumber dan fakta sebelum meneruskan pesan berantai hari ini?"
   },
   {
+    shortTitle: "Hoaks & Ghibah",
     judul: "Bab 3: Bahaya Hoaks, Fitnah & Ghibah Digital",
     tujuan: "Mengenali dampak buruk hoaks, fitnah, dan ghibah di ruang digital serta menghindari keterlibatan di dalamnya.",
     dalil: "Ajaran Islam melarang keras menyebarkan kebohongan, tuduhan tanpa bukti, dan membicarakan keburukan orang lain yang dapat merusak kehormatan dan persaudaraan.",
@@ -127,6 +128,7 @@ const DAFTAR_BAB = [
     refleksiBab: "Jika melihat obrolan yang mulai menjurus pada ejekan atau kabar tidak pasti, bagaimana cara kamu bersikap?"
   },
   {
+    shortTitle: "Qaulan Layyinan",
     judul: "Bab 4: Qaulan Layyinan & Etika Komunikasi",
     tujuan: "Membiasakan komunikasi digital yang santun, lembut, dan membangun (qaulan layyinan) dalam diskusi maupun klarifikasi.",
     dalil: "QS. Taha [20]: 44 — Tuntunan untuk menyampaikan perkataan dengan lemah lembut agar dapat menyentuh kesadaran tanpa memicu perlawanan yang tidak perlu.",
@@ -156,6 +158,7 @@ const DAFTAR_BAB = [
     refleksiBab: "Sudahkah kalimat yang kamu tulis di komentar atau pesan singkat mencerminkan sikap santun dan saling menghargai?"
   },
   {
+    shortTitle: "Privasi & Aib",
     judul: "Bab 5: Menjaga Aib & Privasi Sesama",
     tujuan: "Menghormati privasi data pribadi dan membiasakan menutup aib sesama di lingkungan digital.",
     dalil: "Hadis Riwayat Muslim — Menegaskan keutamaan menutupi aib seorang muslim agar Allah juga menutupi aibnya di dunia dan akhirat.",
@@ -185,6 +188,7 @@ const DAFTAR_BAB = [
     refleksiBab: "Apakah kamu selalu meminta izin dan menjaga kerahasiaan sebelum membagikan foto atau tangkapan layar milik orang lain?"
   },
   {
+    shortTitle: "Pelopor Kebaikan",
     judul: "Bab 6: Pelopor Kebaikan Digital",
     tujuan: "Mengembangkan peran aktif pelajar muslim sebagai penyebar konten positif, literasi sehat, dan maslahat di media sosial.",
     dalil: "Hadis tentang kemanfaatan — Mengajak manusia untuk menjadi pribadi yang menghadirkan manfaat sebesar-besarnya bagi sesama.",
@@ -217,25 +221,21 @@ const DAFTAR_BAB = [
 
 const ADEGAN_VIDEO = [
   {
-    sec: 0,
     label: "Adegan 1",
     heading: "Adegan 1: Pesan Berantai Mengejutkan di Grup",
     desc: "Seorang remaja bernama Ahmad menerima pesan berantai di grup WhatsApp kelas berisi kabar mengejutkan yang menyudutkan seorang teman tanpa disertai sumber resmi."
   },
   {
-    sec: 25,
     label: "Adegan 2",
     heading: "Adegan 2: Berhenti Sejenak & Melakukan Tabayun",
     desc: "Teringat QS. Al-Hujurat ayat 6 tentang perintah tabayun, Ahmad menahan jarinya untuk tidak meneruskan pesan tersebut. Ia mengecek tanggal, sumber berita, dan bertanya langsung kepada guru pembina."
   },
   {
-    sec: 55,
     label: "Adegan 3",
     heading: "Adegan 3: Klarifikasi Santun & Menjaga Ukhuwah",
     desc: "Setelah terbukti kabar tersebut adalah hoaks, Ahmad menyampaikan klarifikasi dengan bahasa yang lembut dan santun (qaulan layyinan) di grup agar teman-temannya tidak ikut terprovokasi."
   },
   {
-    sec: 85,
     label: "Adegan 4",
     heading: "Adegan 4: Pesan Moral — Pikir Sebelum Klik",
     desc: "Saring sebelum sharing! Jadilah pelopor kebaikan digital yang menjaga lisan dan jari, menutup aib sesama, serta menebarkan maslahat di media sosial."
@@ -268,47 +268,32 @@ const SOAL_KUIS = [
   }
 ];
 
-function goToStep(stepIndex) {
-  currentStep = Math.max(0, Math.min(stepIndex, TOTAL_STEPS - 1));
-
-  document.querySelectorAll(".wizard-step").forEach((el, idx) => {
-    el.classList.toggle("is-active", idx === currentStep);
+function openView(viewName) {
+  document.querySelectorAll(".app-view").forEach((el) => {
+    el.classList.toggle("is-active", el.id === `view-${viewName}`);
   });
 
   const topbar = document.getElementById("appTopbar");
-  const prevBtn = document.getElementById("btnPrevStep");
-  const nextBtn = document.getElementById("btnNextStep");
-
   if (topbar) {
-    topbar.classList.toggle("is-hidden", currentStep < 3);
-  }
-
-  if (prevBtn) {
-    prevBtn.disabled = currentStep === 0;
-  }
-
-  if (nextBtn) {
-    nextBtn.disabled = currentStep >= TOTAL_STEPS - 1;
+    topbar.classList.toggle("is-hidden", viewName === "splash");
   }
 
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function prevWizardStep() {
-  goToStep(currentStep - 1);
+function openExitModal() {
+  const modal = document.getElementById("exitModal");
+  if (modal) modal.classList.remove("is-hidden");
 }
 
-function nextWizardStep() {
-  goToStep(currentStep + 1);
+function closeExitModal() {
+  const modal = document.getElementById("exitModal");
+  if (modal) modal.classList.add("is-hidden");
 }
 
-function switchDarkTab(tabName) {
-  document.querySelectorAll(".tab-pill").forEach((btn) => {
-    btn.classList.toggle("is-active", btn.dataset.darkTab === tabName);
-  });
-  document.querySelectorAll(".dark-panel").forEach((panel) => {
-    panel.classList.toggle("is-active", panel.id === `dark-panel-${tabName}`);
-  });
+function confirmExit() {
+  closeExitModal();
+  openView("splash");
 }
 
 function renderPoinPembahasan() {
@@ -346,17 +331,19 @@ function selectPoin(idx) {
 }
 
 function renderBab() {
-  const nav = document.getElementById("babNavList");
+  const tabsRow = document.getElementById("babTabsRow");
   const card = document.getElementById("babDetailCard");
-  if (!nav || !card) return;
+  const btnPrev = document.getElementById("btnPrevBab");
+  const btnNext = document.getElementById("btnNextBab");
+  if (!tabsRow || !card) return;
 
-  nav.innerHTML = DAFTAR_BAB.map((b, idx) => {
+  tabsRow.innerHTML = DAFTAR_BAB.map((b, idx) => {
     const done = selesaiBabSet.has(idx);
     const active = idx === activeBabIdx;
     return `
-      <button type="button" class="bab-pick-btn ${active ? "is-active" : ""}" onclick="selectBab(${idx})">
-        <div style="font-weight:700;font-size:0.88rem;">${b.judul}</div>
-        <div style="font-size:0.75rem;color:#94a3b8;margin-top:3px;">${done ? "✓ Selesai dibaca" : "Belum dibaca"}</div>
+      <button type="button" class="bab-tab-btn ${active ? "is-active" : ""}" onclick="selectBab(${idx})">
+        <span class="bab-tab-num">Bab ${idx + 1} ${done ? "✓" : ""}</span>
+        <span class="bab-tab-title">${b.shortTitle}</span>
       </button>
     `;
   }).join("");
@@ -388,18 +375,36 @@ function renderBab() {
     </div>
     <div class="bab-action-bar">
       <button type="button" class="dark-btn" onclick="tandaiBab(${activeBabIdx})">${isDone ? "✓ Sudah Ditandai Selesai" : "Tandai Bab Selesai"}</button>
-      ${
-        activeBabIdx < DAFTAR_BAB.length - 1
-          ? `<button type="button" class="dark-btn" onclick="selectBab(${activeBabIdx + 1})">Bab Berikutnya →</button>`
-          : ""
-      }
     </div>
   `;
+
+  if (btnPrev) {
+    btnPrev.disabled = activeBabIdx === 0;
+  }
+  if (btnNext) {
+    btnNext.textContent =
+      activeBabIdx < DAFTAR_BAB.length - 1
+        ? `Lanjut ke Bab ${activeBabIdx + 2} →`
+        : "Lanjut ke Studi Kasus →";
+  }
 }
 
 function selectBab(idx) {
-  activeBabIdx = idx;
+  activeBabIdx = Math.max(0, Math.min(idx, DAFTAR_BAB.length - 1));
   renderBab();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function prevBab() {
+  if (activeBabIdx > 0) selectBab(activeBabIdx - 1);
+}
+
+function nextBab() {
+  if (activeBabIdx < DAFTAR_BAB.length - 1) {
+    selectBab(activeBabIdx + 1);
+  } else {
+    openView("kasus");
+  }
 }
 
 function tandaiBab(idx) {
@@ -407,6 +412,16 @@ function tandaiBab(idx) {
   const badge = document.getElementById("topMateriProgress");
   if (badge) badge.textContent = `${selesaiBabSet.size}/${DAFTAR_BAB.length} Bab`;
   renderBab();
+}
+
+function jawabKasus(pilihan) {
+  const box = document.getElementById("kasusFeedback");
+  if (!box) return;
+  if (pilihan === 1) {
+    box.innerHTML = `<div class="bab-dalil-box" style="margin:0;"><strong>Tepat!</strong> Menahan diri dan melakukan tabayun sesuai QS. Al-Hujurat: 6 mencegah penyebaran hoaks dan fitnah.</div>`;
+  } else {
+    box.innerHTML = `<div class="bab-refleksi-box" style="margin:0;"><strong>Kurang tepat.</strong> Menyebarkan informasi tanpa sumber atau membalas dengan emosi dapat memperkeruh masalah. Lakukan tabayun terlebih dahulu.</div>`;
+  }
 }
 
 function syncScene(idx, triggerFrame = false) {
@@ -490,7 +505,7 @@ function renderQuiz() {
       return `<div style="margin-bottom:16px;"><div style="font-weight:700;margin-bottom:8px;">${item.q}</div>${opts}</div>`;
     }).join("") +
     `
-      <button type="button" class="dark-btn" onclick="hitungSkor()">Hitung Skor</button>
+      <button type="button" class="btn-start-teal" onclick="hitungSkor()">Hitung Skor</button>
       <div id="hasilSkorText" style="margin-top:12px;font-weight:700;color:#5eead4;"></div>
     `;
 }
@@ -513,7 +528,7 @@ function hitungSkor() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  goToStep(0);
+  openView("splash");
   renderPoinPembahasan();
   renderBab();
   initVideo();
