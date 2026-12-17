@@ -2,8 +2,10 @@
 let selectedPoinIdx = 0;
 let activeBabIdx = 0;
 let activeSceneIdx = 0;
+let quizSubmitted = false;
 const selesaiBabSet = new Set();
 const jawabanKuis = {};
+const jawabanKasus = {};
 
 const POIN_PEMBAHASAN = [
   {
@@ -11,28 +13,32 @@ const POIN_PEMBAHASAN = [
     title: "1. Menjaga Kehormatan & Martabat (Hifzh al-'Irdh)",
     shortDesc: "Melindungi harga diri sendiri maupun sesama pengguna dari penghinaan, fitnah, dan penyebaran aib.",
     detailText:
-      "Islam sangat memuliakan kehormatan setiap manusia. Di ruang digital yang serba terbuka, satu unggahan yang merendahkan orang lain dapat tersebar luas dalam hitungan detik dan menghancurkan reputasi seseorang seumur hidup."
+      "Islam sangat memuliakan kehormatan setiap manusia. Di ruang digital yang serba terbuka, satu unggahan yang merendahkan orang lain dapat tersebar luas dalam hitungan detik dan menghancurkan reputasi seseorang seumur hidup.",
+    exampleNote: "Contoh penerapan: tidak mengunggah tangkapan layar chat pribadi, ejekan, atau aib teman ke status maupun grup publik."
   },
   {
     icon: "🕊️",
     title: "2. Menjaga Keselamatan & Ketertiban Masyarakat",
     shortDesc: "Mencegah perpecahan sosial akibat hoaks, provokasi SARA, dan ujaran kebencian di dunia maya.",
     detailText:
-      "Informasi yang belum terverifikasi atau bernada provokatif berpotensi memicu ketegangan sosial dan kesalahpahaman massal. Sikap tabayun membantu menjaga ketenangan dan persaudaraan."
+      "Informasi yang belum terverifikasi atau bernada provokatif berpotensi memicu ketegangan sosial dan kesalahpahaman massal. Sikap tabayun membantu menjaga ketenangan dan persaudaraan.",
+    exampleNote: "Contoh penerapan: menghentikan pesan berantai yang memicu permusuhan dan mengonfirmasinya kepada sumber resmi atau guru."
   },
   {
     icon: "🕌",
     title: "3. Sarana Ibadah & Dakwah Digital (Amar Ma'ruf)",
     shortDesc: "Mengubah gawai dan akun media sosial menjadi ladang pahala jariyah yang mencerahkan.",
     detailText:
-      "Dengan niat yang lurus serta ilmu dan adab yang baik, media sosial dapat dimanfaatkan untuk berbagi ilmu agama, nasihat kebaikan, dan konten positif yang bermanfaat."
+      "Dengan niat yang lurus serta ilmu dan adab yang baik, media sosial dapat dimanfaatkan untuk berbagi ilmu agama, nasihat kebaikan, dan konten positif yang bermanfaat.",
+    exampleNote: "Contoh penerapan: membagikan ringkasan pelajaran, ajakan kebaikan, dan informasi valid yang membantu teman belajar."
   },
   {
     icon: "🧠",
     title: "4. Menjaga Kesehatan Mental & Produktivitas",
     shortDesc: "Mengendalikan penggunaan gawai agar terhindar dari kecanduan, perbandingan sosial, dan kelalaian ibadah.",
     detailText:
-      "Mengatur waktu layar (screen time) membantu pelajar tetap fokus belajar, menjaga keseimbangan emosi, dan menunaikan kewajiban ibadah tepat waktu."
+      "Mengatur waktu layar (screen time) membantu pelajar tetap fokus belajar, menjaga keseimbangan emosi, dan menunaikan kewajiban ibadah tepat waktu.",
+    exampleNote: "Contoh penerapan: menjadwalkan waktu bebas gawai saat belajar, beribadah, dan beristirahat malam."
   }
 ];
 
@@ -219,6 +225,39 @@ const DAFTAR_BAB = [
   }
 ];
 
+const DAFTAR_KASUS = [
+  {
+    title: "Kasus 1: Pesan Berantai Mengejutkan di Grup Kelas",
+    context:
+      "Seorang anggota grup WhatsApp kelas mengirim pesan berantai bertuliskan 'Diteruskan berkali-kali' yang menuduh seorang teman berbuat curang tanpa bukti dan tanpa sumber resmi.",
+    opts: [
+      "A. Langsung meneruskan pesan tersebut ke grup lain agar teman-teman cepat tahu.",
+      "B. Menahan diri tidak menyebarkannya, lalu melakukan tabayun dengan mengecek fakta dan mengonfirmasi kepada guru pembina.",
+      "C. Membalas dengan sindiran tajam di grup agar pengirimnya merasa malu."
+    ],
+    correct: 1,
+    feedbackRight:
+      "Tepat! Menahan diri dan melakukan tabayun (QS. Al-Hujurat [49]: 6) mencegah tersebarnya fitnah serta menjaga nama baik dan ketertiban kelas.",
+    feedbackWrong:
+      "Kurang tepat. Menyebarkan kabar tanpa verifikasi atau membalas dengan sindiran berpotensi memperluas fitnah dan memicu konflik."
+  },
+  {
+    title: "Kasus 2: Tangkapan Layar (Screenshot) Obrolan Pribadi",
+    context:
+      "Temanmu mengirimkan tangkapan layar chat pribadi yang berisi keluhan seorang siswa tentang tugas kelompok, lalu mengajakmu membagikannya ke akun media sosial.",
+    opts: [
+      "A. Mengunggahnya dengan menutupi foto profilnya saja agar tetap ramai.",
+      "B. Menolak menyebarkannya serta menasihati secara santun agar privasi dan aib sesama tetap dijaga.",
+      "C. Menjadikannya bahan candaan di kolom komentar publik."
+    ],
+    correct: 1,
+    feedbackRight:
+      "Tepat! Menjaga kerahasiaan percakapan dan menutup aib sesama mencerminkan amanah, empati, dan akhlak terpuji di ruang digital.",
+    feedbackWrong:
+      "Kurang tepat. Membagikan tangkapan layar percakapan pribadi ke ruang publik atau menjadikannya bahan ejekan melanggar privasi dan merusak ukhuwah."
+  }
+];
+
 const ADEGAN_VIDEO = [
   {
     label: "Adegan 1",
@@ -244,27 +283,52 @@ const ADEGAN_VIDEO = [
 
 const SOAL_KUIS = [
   {
-    q: "1. Sikap paling tepat saat mendapat pesan berantai mengejutkan tanpa sumber resmi adalah...",
+    q: "1. Sikap paling tepat saat menerima pesan berantai mengejutkan tanpa sumber resmi adalah...",
     opts: [
       "Langsung meneruskan ke grup lain",
       "Menahan diri, melakukan tabayun, dan mengecek kebenarannya",
-      "Membalas dengan nada marah"
+      "Membalas dengan nada marah di grup"
     ],
-    ans: 1
+    ans: 1,
+    pembahasan: "Prinsip tabayun menuntut kita meneliti kebenaran informasi sebelum memercayai atau menyebarkannya."
   },
   {
-    q: "2. Dalil utama tentang perintah tabayun saat menerima berita terdapat pada...",
-    opts: ["QS. Al-Hujurat ayat 6", "QS. Al-Ikhlas ayat 1", "QS. Al-Fatihah ayat 1"],
-    ans: 0
+    q: "2. Dalil utama tentang kewajiban melakukan tabayun saat menerima berita terdapat pada...",
+    opts: ["QS. Al-Hujurat [49]: 6", "QS. Al-Ikhlas [112]: 1", "QS. Al-Fatihah [1]: 1"],
+    ans: 0,
+    pembahasan: "QS. Al-Hujurat ayat 6 memerintahkan orang beriman untuk meneliti berita agar tidak mencelakakan kaum secara tidak sadar."
   },
   {
-    q: "3. Setelah mengetahui kabar hoaks, sikap klarifikasi yang dianjurkan adalah...",
+    q: "3. Setelah mengetahui bahwa suatu kabar adalah hoaks, sikap klarifikasi yang dianjurkan adalah...",
     opts: [
       "Menyindir di media sosial",
-      "Menyebarkan ulang agar orang tahu",
+      "Menyebarkan ulang agar banyak orang tahu",
       "Menyampaikan klarifikasi secara santun (qaulan layyinan)"
     ],
-    ans: 2
+    ans: 2,
+    pembahasan: "Klarifikasi yang baik disampaikan dengan qaulan layyinan (lembut dan santun) agar meredam provokasi dan menjaga ukhuwah."
+  },
+  {
+    q: "4. Kesadaran bahwa Allah Swt. senantiasa mengawasi setiap ketikan dan unggahan di dunia maya disebut...",
+    opts: ["Muraqabah", "Namimah", "Tabzir"],
+    ans: 0,
+    pembahasan: "Muraqabah adalah kesadaran diri bahwa Allah mengawasi seluruh perbuatan, termasuk jejak digital."
+  },
+  {
+    q: "5. Membagikan tangkapan layar percakapan atau foto pribadi orang lain tanpa izin termasuk pelanggaran terhadap...",
+    opts: ["Hak cipta iklan", "Privasi dan amanah menjaga aib sesama", "Aturan tanda baca"],
+    ans: 1,
+    pembahasan: "Menjaga privasi dan menutup aib sesama merupakan bagian penting dari akhlak bermedia sosial."
+  },
+  {
+    q: "6. Prinsip 'Saring Sebelum Sharing' pada intinya mengajarkan pelajar untuk...",
+    opts: [
+      "Mengejar jumlah suka dan komentar terbanyak",
+      "Menilai kebenaran, manfaat, dan kesantunan konten sebelum membagikannya",
+      "Mengabaikan seluruh informasi di grup kelas"
+    ],
+    ans: 1,
+    pembahasan: "Saring sebelum sharing berarti memastikan informasi benar, bermanfaat, santun, dan tidak merugikan pihak lain."
   }
 ];
 
@@ -322,6 +386,7 @@ function renderPoinPembahasan() {
       <span class="uraian-tag">Uraian Mendalam</span>
     </div>
     <p style="margin:0;color:#e2e8f0;line-height:1.6;">${current.detailText}</p>
+    <div class="poin-example-note">${current.exampleNote}</div>
   `;
 }
 
@@ -414,14 +479,46 @@ function tandaiBab(idx) {
   renderBab();
 }
 
-function jawabKasus(pilihan) {
-  const box = document.getElementById("kasusFeedback");
+function renderKasus() {
+  const box = document.getElementById("kasusBox");
   if (!box) return;
-  if (pilihan === 1) {
-    box.innerHTML = `<div class="bab-dalil-box" style="margin:0;"><strong>Tepat!</strong> Menahan diri dan melakukan tabayun sesuai QS. Al-Hujurat: 6 mencegah penyebaran hoaks dan fitnah.</div>`;
-  } else {
-    box.innerHTML = `<div class="bab-refleksi-box" style="margin:0;"><strong>Kurang tepat.</strong> Menyebarkan informasi tanpa sumber atau membalas dengan emosi dapat memperkeruh masalah. Lakukan tabayun terlebih dahulu.</div>`;
-  }
+
+  box.innerHTML = DAFTAR_KASUS.map((item, kIdx) => {
+    const picked = jawabanKasus[kIdx];
+    const isAnswered = typeof picked === "number";
+    const isRight = isAnswered && picked === item.correct;
+
+    const optsHtml = item.opts
+      .map((opt, oIdx) => {
+        const active = picked === oIdx;
+        return `
+          <button
+            type="button"
+            class="bab-pick-btn ${active ? "is-active" : ""}"
+            onclick="pilihKasus(${kIdx}, ${oIdx})"
+          >${opt}</button>
+        `;
+      })
+      .join("");
+
+    const fbHtml = isAnswered
+      ? `<div class="${isRight ? "bab-dalil-box" : "bab-refleksi-box"}" style="margin:12px 0 0;">${isRight ? item.feedbackRight : item.feedbackWrong}</div>`
+      : "";
+
+    return `
+      <div class="dark-subcard" style="margin-bottom:16px;">
+        <h3 style="margin:0 0 8px;color:#5eead4;">${item.title}</h3>
+        <p style="margin:0 0 14px;color:#cbd5e1;line-height:1.6;">${item.context}</p>
+        <div style="display:flex;flex-direction:column;gap:8px;">${optsHtml}</div>
+        ${fbHtml}
+      </div>
+    `;
+  }).join("");
+}
+
+function pilihKasus(kIdx, oIdx) {
+  jawabanKasus[kIdx] = oIdx;
+  renderKasus();
 }
 
 function syncScene(idx, triggerFrame = false) {
@@ -489,25 +586,48 @@ function renderQuiz() {
   const box = document.getElementById("quizBox");
   if (!box) return;
 
-  box.innerHTML =
-    SOAL_KUIS.map((item, qIdx) => {
-      const opts = item.opts
-        .map((opt, oIdx) => {
-          const picked = jawabanKuis[qIdx] === oIdx;
-          return `
-            <button type="button" class="bab-pick-btn ${picked ? "is-active" : ""}" style="width:100%;margin-bottom:8px;" onclick="pilihJawaban(${qIdx}, ${oIdx})">
-              ${opt}
-            </button>
-          `;
-        })
-        .join("");
+  let benar = 0;
+  SOAL_KUIS.forEach((item, idx) => {
+    if (jawabanKuis[idx] === item.ans) benar++;
+  });
+  const skor = Math.round((benar / SOAL_KUIS.length) * 100);
+  const lulus = skor >= 75;
 
-      return `<div style="margin-bottom:16px;"><div style="font-weight:700;margin-bottom:8px;">${item.q}</div>${opts}</div>`;
-    }).join("") +
+  const soalHtml = SOAL_KUIS.map((item, qIdx) => {
+    const opts = item.opts
+      .map((opt, oIdx) => {
+        const picked = jawabanKuis[qIdx] === oIdx;
+        return `
+          <button type="button" class="bab-pick-btn ${picked ? "is-active" : ""}" style="width:100%;margin-bottom:8px;" onclick="pilihJawaban(${qIdx}, ${oIdx})">
+            ${opt}
+          </button>
+        `;
+      })
+      .join("");
+
+    const pembahasanHtml = quizSubmitted
+      ? `<div class="poin-example-note" style="margin-top:6px;"><strong>Pembahasan:</strong> ${item.pembahasan}</div>`
+      : "";
+
+    return `<div style="margin-bottom:18px;"><div style="font-weight:700;margin-bottom:8px;color:#f8fafc;">${item.q}</div>${opts}${pembahasanHtml}</div>`;
+  }).join("");
+
+  const hasilHtml = quizSubmitted
+    ? `
+      <div class="${lulus ? "bab-dalil-box" : "bab-refleksi-box"}" style="margin-top:14px;">
+        <strong>Hasil Evaluasi:</strong> Benar ${benar}/${SOAL_KUIS.length} — <strong>Skor: ${skor}</strong> (${lulus ? "Tuntas / Lulus KKM ≥ 75" : "Perlu Mengulang / KKM ≥ 75"}).
+      </div>
     `
-      <button type="button" class="btn-start-teal" onclick="hitungSkor()">Hitung Skor</button>
-      <div id="hasilSkorText" style="margin-top:12px;font-weight:700;color:#5eead4;"></div>
-    `;
+    : "";
+
+  box.innerHTML = `
+    ${soalHtml}
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button type="button" class="btn-start-teal" onclick="hitungSkor()">Hitung Skor &amp; Pembahasan</button>
+      <button type="button" class="dark-btn" onclick="resetKuis()">Ulangi Kuis</button>
+    </div>
+    ${hasilHtml}
+  `;
 }
 
 function pilihJawaban(qIdx, oIdx) {
@@ -516,21 +636,30 @@ function pilihJawaban(qIdx, oIdx) {
 }
 
 function hitungSkor() {
+  quizSubmitted = true;
   let benar = 0;
   SOAL_KUIS.forEach((item, idx) => {
     if (jawabanKuis[idx] === item.ans) benar++;
   });
   const skor = Math.round((benar / SOAL_KUIS.length) * 100);
   const topSkor = document.getElementById("topSkorKuis");
-  const hasil = document.getElementById("hasilSkorText");
   if (topSkor) topSkor.textContent = `${skor}`;
-  if (hasil) hasil.textContent = `Benar ${benar}/${SOAL_KUIS.length} — Skor: ${skor}`;
+  renderQuiz();
+}
+
+function resetKuis() {
+  quizSubmitted = false;
+  Object.keys(jawabanKuis).forEach((k) => delete jawabanKuis[k]);
+  const topSkor = document.getElementById("topSkorKuis");
+  if (topSkor) topSkor.textContent = "Belum";
+  renderQuiz();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   openView("splash");
   renderPoinPembahasan();
   renderBab();
+  renderKasus();
   initVideo();
   renderQuiz();
 });
